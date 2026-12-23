@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Overpriced or Not: HDB resale price checker</title>
+  <meta name="description" content="Is this HDB resale flat overpriced? Enter the asking price and see what similar flats nearby really sold for." />
+  <link rel="canonical" href="https://overpricedornot.thetiredtoffee.com/" />
+  <meta name="author" content="Mohamed Hambali" />
+  <meta property="og:title" content="Overpriced or Not: HDB resale price checker" />
+  <meta property="og:description" content="Is this HDB resale flat overpriced? Enter the asking price and see what similar flats nearby really sold for." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://overpricedornot.thetiredtoffee.com/" />
+  <meta property="og:site_name" content="Overpriced or Not" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="/">Overpriced or Not</a>
+    <nav class="nav" aria-label="Main"><button type="button" id="help">Guide</button><a href="/about/">About</a></nav>
+  </header>
+  <main>
+    <form id="f" autocomplete="off" novalidate>
+      <div class="scene">
+        <div class="say">
+          <h1 class="page" aria-label="is this flat overpriced?"><span class="w">is</span> <span class="w">this</span> <span class="w">flat</span> <span class="w accent">overpriced?</span></h1>
+          <p>Check a resale HDB asking price against what similar flats nearby really sold for.</p>
+        </div>
+        <svg id="flat" viewBox="0 0 460 330" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+      </div>
+      <div class="card">
+        <div class="find">
+          <label for="where">Block and street</label>
+          <input id="where" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" placeholder="Try 619 Woodlands" spellcheck="false" />
+          <div id="opts" role="listbox" aria-label="Matching blocks" hidden></div>
+        </div>
+        <div class="price"><label for="ask">Asking price</label><span>S$</span><input id="ask" inputmode="numeric" maxlength="9" /></div>
+        <div class="more">
+          <div><label for="type">Flat type</label><select id="type"></select></div>
+          <div><label for="floor">Floor</label><input id="floor" inputmode="numeric" maxlength="2" /></div>
+          <div class="unit"><label for="sqm">Size</label><input id="sqm" inputmode="decimal" maxlength="5" /><span>sqm</span></div>
+          <div><label for="lease">Lease started</label><input id="lease" inputmode="numeric" maxlength="4" /></div>
+        </div>
+        <button class="go">Check the price</button>
+        <button class="eg" id="eg" type="button">Give me an example</button>
+      </div>
+    </form>
+
+    <section id="out">
+      <h2 id="verdict" aria-live="polite">Loading sales</h2>
+      <p id="why"></p>
+      <p class="note" id="note" hidden></p>
+      <p class="note" id="stale" hidden></p>
+      <noscript><p>This page needs JavaScript to compare the sales.</p></noscript>
+      <svg id="chart" role="group" aria-label="Similar sales along a price line"></svg>
+      <p id="tip"></p>
+    </section>
+
+    <div class="two" id="two">
+      <section id="worth">
+        <h2 id="wh"></h2>
+        <p id="wp"></p>
+        <div class="row"><label for="reno">Renovation you’d keep</label><p>How old is it, and would you redo it anyway?</p><div class="amt"><span>+ S$</span><input id="reno" inputmode="numeric" maxlength="7" placeholder="0" /></div></div>
+        <div class="row"><label for="view">View, facing and quiet</label><p>Another block in the way? Afternoon sun? Road or lift noise?</p><div class="amt"><span>+ S$</span><input id="view" inputmode="numeric" maxlength="7" placeholder="0" /></div></div>
+        <div class="row"><label for="fix">Repairs you’d pay for</label><p>Leaks, cracked concrete, old wiring, worn pipes?</p><div class="amt"><span>− S$</span><input id="fix" inputmode="numeric" maxlength="7" placeholder="0" /></div></div>
+        <p id="yours" role="status"></p>
+        <p class="fine">CPF savings and an HDB loan only count up to HDB’s value for the flat. If the price is higher, the difference is cash. <a href="https://www.hdb.gov.sg/residential/buying-a-flat/buying-procedure-for-resale-flats/plan-source-and-contract/mode-of-financing">HDB on paying for a resale flat</a></p>
+      </section>
+      <section id="list">
+        <h2 id="count"></h2>
+        <p id="how"></p>
+        <table><thead><tr><th>Sold</th><th>Flat</th><th>Floor</th><th class="n">Price</th></tr></thead><tbody id="rows"></tbody></table>
+        <button id="more" type="button"></button>
+      </section>
+    </div>
+
+    <p class="fine src">Example asking prices are made up. The flats and sales are real. This is a guide, not a valuation. Contains information from <a href="https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view">HDB resale flat prices</a> and <a href="https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view">HDB property information</a>, accessed <span id="checked">recently</span> from data.gov.sg under the <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence version 1.0</a>. Not endorsed by HDB.</p>
+  </main>
+  <footer class="foot"><div>
+    <nav aria-label="Footer"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:contact@thetiredtoffee.com">Contact</a><button type="button" id="theme" aria-pressed="false">Lights off</button></nav>
+    <a class="by" href="https://thetiredtoffee.com/">Made by <b>thetiredtoffee</b></a>
+  </div></footer>
+  <dialog id="guide" aria-labelledby="gh">
+    <button class="x" type="button" data-close aria-label="Close the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <h2 id="gh" tabindex="-1" autofocus>Is the asking price fair?</h2>
+    <ul>
+      <li><svg viewBox="0 0 104 72" aria-hidden="true"><rect x="30" y="14" width="56" height="58" fill="var(--wall)"/><rect x="16" y="14" width="14" height="58" fill="var(--side)"/><g fill="var(--win)"><path d="M36 21h10v7H36zM53 21h10v7H53zM70 21h10v7H70zM36 37h10v7H36zM70 37h10v7H70zM36 53h10v7H36zM53 53h10v7H53zM70 53h10v7H70z"/></g><rect x="51" y="35" width="14" height="11" fill="#ffc83d" stroke="var(--skyink)" stroke-width="2"/></svg>
+        <div><b>Enter the flat</b><p>Type the block and street, then the asking price. Check that the floor and size are right.</p></div></li>
+      <li><svg viewBox="0 0 104 72" aria-hidden="true"><path d="M12 48H92" stroke="var(--far)" stroke-width="7" stroke-linecap="round"/><path d="M24 48H62" stroke="var(--teal)" stroke-width="7" stroke-linecap="round"/><g fill="var(--teal)"><circle cx="28" cy="36" r="4"/><circle cx="42" cy="36" r="4"/><circle cx="42" cy="27" r="4"/><circle cx="56" cy="36" r="4"/></g><path d="M80 18V40" stroke="var(--skyink)" stroke-width="2.5"/><circle cx="80" cy="48" r="7" fill="var(--card)" stroke="var(--skyink)" stroke-width="4"/></svg>
+        <div><b>Read the price line</b><p>The dots are real sales nearby. The thick part is the usual range. Drag the ring to try another price.</p></div></li>
+      <li><svg viewBox="0 0 104 72" aria-hidden="true"><g stroke="var(--skyink)" stroke-width="4" stroke-linecap="round"><path d="M20 24h14M27 17v14M20 50h14"/></g><rect x="46" y="14" width="44" height="20" rx="3" fill="var(--card)"/><rect x="46" y="40" width="44" height="20" rx="3" fill="var(--card)"/><path d="M66 24h16M58 50h24" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/></svg>
+        <div><b>Add what records can’t show</b><p>Put your own price on the renovation, the view and any repairs.</p></div></li>
+    </ul>
+    <button class="go" type="button" data-close>Check a flat</button>
+  </dialog>
+  <script src="/fx.js"></script>
+  <script src="/checker.js"></script>
+  <script src="/guide.js"></script>
+</body>
+</html>

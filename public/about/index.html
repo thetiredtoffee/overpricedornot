@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About · Overpriced or Not</title>
+  <meta name="description" content="How Overpriced or Not compares HDB resale asking prices with real sales." />
+  <link rel="canonical" href="https://overpricedornot.thetiredtoffee.com/about/" />
+  <meta name="author" content="Mohamed Hambali" />
+  <meta property="og:title" content="About · Overpriced or Not" />
+  <meta property="og:description" content="How Overpriced or Not compares HDB resale asking prices with real sales." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://overpricedornot.thetiredtoffee.com/about/" />
+  <meta property="og:site_name" content="Overpriced or Not" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="/">Overpriced or Not</a>
+    <nav class="nav" aria-label="Main"><a href="/#guide">Guide</a><a href="/about/" aria-current="page">About</a></nav>
+  </header>
+  <main class="text">
+    <h1 class="page" aria-label="about"><span class="w">about</span></h1>
+    <p class="first">Overpriced or Not tells you whether the asking price of an HDB resale flat is high, fair or low, using what similar flats nearby really sold for. It’s free, and there’s nothing to sign up for.</p>
+    <h2 id="methodology">Methodology</h2>
+    <p>This is how each answer is worked out, from the raw records to the verdict.</p>
+    <h3>Where the sales come from</h3>
+    <p>Every sale comes from <a href="https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view">HDB’s resale flat prices</a> on data.gov.sg, the government’s open data site. These are prices that buyers paid, not prices that sellers asked for. No listings, agents or user submissions are used.</p>
+    <h3>How they’re collected</h3>
+    <p>HDB records each resale when it’s registered and adds it to the file. A script downloads the whole file, checks it for missing or odd values and keeps the last 12 months or so, which is about 27,000 sales. If a check fails, the site stays on the last good copy. The bottom of the main page shows the date of the copy in use. HDB leaves out sales that may not reflect the full market price, such as those between relatives.</p>
+    <p>For each sale, the file gives the month, town, block, street, flat type, floor range, size, lease start and price. It has no unit numbers and no names.</p>
+    <p>The list of blocks, their flat types and the year each was finished comes from <a href="https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view">HDB’s property information</a>, also on data.gov.sg.</p>
+    <h3>How similar flats are picked</h3>
+    <p>All of them must be the same flat type in the same town. The search starts close and widens only if it finds fewer than 5 sales:</p>
+    <ul>
+      <li><b>Same block:</b> Within 5 sqm of your size.</li>
+      <li><b>Same street:</b> Within 8 sqm, with a lease that started within 7 years of yours.</li>
+      <li><b>Same town:</b> The same size and lease limits, and within 6 floors of yours.</li>
+    </ul>
+    <p>If there still aren’t 5, you’ll see “Not enough sales to tell” instead of a guess.</p>
+    <h3>Blocks with no recent sale</h3>
+    <p>Every block with flats that HDB sold to owners is in the search, and a yellow note appears when yours has no recent sale of that flat type. If one was sold earlier, the size and lease year come from that sale.</p>
+    <p>If none has been resold since 2017, the page uses a stand-in: The usual size of that flat type nearby, and a lease that starts the year after the block was finished. The price still comes from real sales on the same street or in the same town. Check the size and lease year against the listing.</p>
+    <h3>How they’re made comparable</h3>
+    <p>Each price is scaled to your flat’s size, then adjusted by 0.5% for every floor of difference. HDB gives floors in groups of three, so the middle one is used. Past sales aren’t adjusted for price changes in the market since then.</p>
+    <h3>How the verdict is decided</h3>
+    <p>The usual range covers the middle 80% of those adjusted prices. An asking price is called high only if it’s above that range and more than 5% over the middle price. It’s called low in the same way, in the other direction. Everything else is in the usual range.</p>
+    <h2>Is it accurate?</h2>
+    <p>I tested it on all 13,798 sales from June to November 2026. Each one was estimated using only sales from the 12 months before it, then compared with the real price. For 208 of them, or 1.5%, there were too few sales to give an answer. These are the results for the rest.</p>
+    <table><thead><tr><th>Compared with</th><th>Share of answers</th><th>Typical miss</th><th class="n">Within 10%</th></tr></thead><tbody>
+      <tr><td>Same block</td><td>14%</td><td>2.9%</td><td class="n">93%</td></tr>
+      <tr><td>Same street</td><td>75%</td><td>3.3%</td><td class="n">91%</td></tr>
+      <tr><td>Same town</td><td>12%</td><td>5.5%</td><td class="n">73%</td></tr>
+      <tr><td>All answers</td><td>100%</td><td>3.4%</td><td class="n">89%</td></tr>
+    </tbody></table>
+    <p>So it’s a good guide, but not an exact one. On a S$600,000 flat, a typical miss is about S$20,000. About 1 in 10 flats is off by more than 10%, which can come down to things the records don’t show.</p>
+    <p>A verdict of “above” isn’t proof of a bad deal either. In the same test, 9% of the prices that buyers really paid would have been called above, and 15% would have been called below.</p>
+    <p>Stand-ins are rougher. I tested them on 322 flats that were among the first to be resold in their block. The typical miss was 4.2%, and 87% were within 10%. The estimates ran about 3% low, so about 3 in 10 of the prices that buyers really paid would have been called above. Most of these blocks were new, and newer flats often sell for more.</p>
+    <h2>What it can’t see</h2>
+    <p>The records don’t show renovation, view, facing, noise or condition, so you can put your own price on those. Sales are dated by when they were registered, which is after the price was agreed, so very recent changes in the market show up late.</p>
+    <h2>Who made it</h2>
+    <p>I’m Mohamed Hambali, a research analyst who does random stuff on the side. See what else I’ve made at <a href="https://thetiredtoffee.com/">thetiredtoffee.com</a>, or write to <a href="mailto:contact@thetiredtoffee.com">contact@thetiredtoffee.com</a>.</p>
+  </main>
+  <footer class="foot"><div>
+    <nav aria-label="Footer"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:contact@thetiredtoffee.com">Contact</a><button type="button" id="theme" aria-pressed="false">Lights off</button></nav>
+    <a class="by" href="https://thetiredtoffee.com/">Made by <b>thetiredtoffee</b></a>
+  </div></footer>
+  <script src="/fx.js"></script>
+</body>
+</html>

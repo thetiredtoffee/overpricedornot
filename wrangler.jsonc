@@ -1,0 +1,11 @@
+{
+  // "name" must match the Worker's name in the Cloudflare dashboard.
+  "name": "overpricedornot",
+  "compatibility_date": "2026-12-01",
+  // Preview builds for branches other than main
+  "previews": {},
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

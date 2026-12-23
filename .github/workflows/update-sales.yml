@@ -1,0 +1,29 @@
+name: Update sales
+
+# Checks HDB's open data every morning, Singapore time. The second run is a spare in case the first is missed.
+on:
+  schedule:
+    - cron: '23 20 * * *' # 4:23 AM
+    - cron: '23 1 * * *' # 9:23 AM
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-sales
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tools/refresh.py public
+      - name: Save if anything changed
+        run: |
+          git add public/sales.csv public/blocks.csv public/data.json
+          git diff --cached --quiet && exit 0
+          git config user.name thetiredtoffee
+          git config user.email 97037464+thetiredtoffee@users.noreply.github.com
+          git commit -m "Update sales data"
+          git push
