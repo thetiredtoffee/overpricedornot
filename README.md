@@ -2,6 +2,29 @@
 
 Is this HDB resale flat overpriced? Type in the block and the asking price, and see how it compares with what similar flats nearby really sold for.
 
+**Try it: [overpricedornot.thetiredtoffee.com](https://overpricedornot.thetiredtoffee.com)**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/desktop-dark.png">
+  <img src="docs/desktop-light.png" alt="The price checker showing a 4-room flat at 619 Woodlands Drive 52, asking S$588,000, which is S$55,000 above similar flats">
+</picture>
+
+## What I built
+
+Asking prices are easy to find, but it's hard to tell if one is fair. So I made one page that answers that question.
+
+- **One form, one answer.** Type a block, street and asking price. The answer is a plain yes or no, with the amount.
+- **The sales behind it.** Every dot on the line is a real sale nearby. Drag the ring to try another price.
+- **Room for what records can't show.** Put your own price on the renovation, the view and any repairs.
+- **Every block.** More than 10,500 blocks with flats that HDB sold to owners are in the search. If a block has no recent sale, a yellow note says what was used instead.
+- **Fresh data for free.** The sales update themselves every day, and the site costs nothing to run.
+
+![On a phone: The form, the answer with its price line, and the yellow note for a block that has not been resold](docs/phone.png)
+
+A short guide opens on the first visit:
+
+![The guide, with three steps: Enter the flat, read the price line, and add what records can't show](docs/guide.png)
+
 It's free, with no accounts, ads or tracking. The comparison runs in the browser, so what you type stays on your device.
 
 ## How it works
