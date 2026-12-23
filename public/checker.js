@@ -7,7 +7,7 @@ const ty=s=>s==='EXECUTIVE'?'Executive':s==='MULTI-GENERATION'?'Multi-generation
 const money=v=>'S$'+Math.round(v).toLocaleString('en-SG'), k=v=>money(Math.round(v/1000)*1000);
 const mon=m=>MON[+m.slice(5)-1]+' '+m.slice(0,4);
 const uniq=a=>[...new Set(a)], mode=a=>{const c={};let b=a[0];a.forEach(x=>{c[x]=(c[x]||0)+1;if(c[x]>c[b])b=x});return b};
-const byNum=(a,b)=>a.localeCompare(b,'en',{numeric:true});
+const byNum=new Intl.Collator('en',{numeric:true}).compare;
 const q=(a,p)=>{const h=p*(a.length-1),l=Math.floor(h);return a[l]+(a[Math.ceil(h)]-a[l])*(h-l)};
 let D=[],E={},P=[],S=[],at={},res=null,all=false,hold=null;
 const fill=(id,vals,lab,keep)=>{const e=$(id);e.replaceChildren(...vals.map(v=>new Option(lab(v),v)));if(vals.includes(keep))e.value=keep};
