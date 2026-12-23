@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="name">
+  <title id="name">Overpriced or Not</title>
+  <rect width="64" height="64" fill="#0E7F86"/>
+  <path fill="#FFFFFF" d="M24 6H40V11H58V15H56V59H8V15H6V11H24Z"/>
+  <path fill="#0E7F86" d="M10 18H22V28H10Z M26 18H38V28H26Z M42 18H54V28H42Z M10 32H22V42H10Z M42 32H54V42H42Z M10 46H22V56H10Z M26 46H38V56H26Z M42 46H54V56H42Z"/>
+  <rect x="24" y="30" width="16" height="14" fill="#16264A"/>
+  <rect x="26" y="32" width="12" height="10" fill="#FFC83D"/>
+</svg>
