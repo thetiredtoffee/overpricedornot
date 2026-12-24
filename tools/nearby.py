@@ -2,8 +2,9 @@
 
 Usage: python3 tools/nearby.py <site folder> [--from <folder with the downloads>]
 
-Run refresh.py first, because this checks every block that it lists. Malls, places of worship, clinics,
-hospitals, school outlines and bus stop names come from tools/places.csv, which was checked by hand. The rest is downloaded each time.
+Run refresh.py first, because this checks every block that it lists. Malls, supermarkets, places of worship,
+clinics, hospitals, polytechnics, ITE, universities, school outlines and bus stop names come from tools/places.csv, which was
+checked by hand. The rest is downloaded each time.
 """
 import csv, json, math, re, sys
 from collections import defaultdict
@@ -144,10 +145,13 @@ def nearby(raw, today):
         if not site:
             print('School without a location:', s['school_name'], s['postal_code'])
             continue
-        if 'PRIMARY' in level or '(P1' in level:
-            rows.append(('primary', site['points'], site['name']))
-        if level != 'PRIMARY':
-            rows.append(('secondary', site['points'], site['name']))
+        college = level in ('JUNIOR COLLEGE', 'CENTRALISED INSTITUTE')
+        if not college:
+            kind = 'primary' if level == 'PRIMARY' else 'both' if '(P1' in level else 'secondary'
+            rows.append((kind, site['points'], site['name']))
+        # Some secondary schools go on to JC level
+        if college or 'JC' in level:
+            rows.append(('tertiary', site['points'], site['name']))
 
     for f in raw['hawker.geojson']:
         p = f['properties']

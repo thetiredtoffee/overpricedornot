@@ -230,8 +230,9 @@ function scene(){
 }
 
 // What is around the block. Each place has one or more points (station exits, school and park edges) and the nearest one counts.
-const KINDS=[['station','MRT and LRT'],['bus','Bus Stops'],['primary','Primary Schools'],['secondary','Secondary Schools and JCs'],['food','Food Centres and Markets'],['health','Clinics and Hospitals'],['mall','Malls'],['park','Parks'],['worship','Places of Worship']];
-const GROUP={clinic:'health',polyclinic:'health',hospital:'health',mosque:'worship',church:'worship',temple:'worship',gurdwara:'worship',synagogue:'worship'};
+const KINDS=[['station','MRT & LRT'],['bus','Bus Stops'],['school','Primary & Secondary Schools'],['tertiary','Post-Secondary Institutions (JCs, Polytechnics, ITE, Universities)'],['food','Markets, Supermarkets & Food Centres'],['health','Clinics & Hospitals'],['mall','Malls'],['park','Parks'],['worship','Places of Worship']];
+const GROUP={primary:'school',secondary:'school',both:'school',supermarket:'food',clinic:'health',polyclinic:'health',hospital:'health',community:'health',mental:'health',mosque:'worship',church:'worship',temple:'worship',gurdwara:'worship',synagogue:'worship'};
+const SAY={primary:['Primary',/primary/i],secondary:['Secondary',/secondary/i],both:['Primary & Secondary',/primary/i],food:['Food centre or market',/market|food|hawker/i],community:['Community hospital',/community/i],mosque:['Mosque',/masjid|mosque/i],church:['Church',/church/i],temple:['Temple',/temple/i],gurdwara:['Gurdwara',/gurdwara/i],synagogue:['Synagogue',/synagogue/i]};
 let N=null,seen='';
 function near(){
   const here=spot();$('near').hidden=!here;if(!here||!N)return;
@@ -249,8 +250,8 @@ function group(kind,title,l,max){
   if(kind==='health')s.append(el('p',...['polyclinic','hospital'].flatMap(k=>{const p=l.find(p=>p.kind===k);return['The nearest '+k+' is ',el('b',p.name+', '+far(p.m)),'. ']})));
   if(!near.length){if(kind!=='health')s.append(el('p','None within '+far(max)+'. The nearest is '+l[0].name+', '+far(l[0].m)+'.'));return s}
   const u=el('ul',...near.map(p=>{
-    // Some places of worship have names that don't say what they are
-    const what=p.group==='worship'&&!(p.kind==='mosque'?/masjid|mosque/i:new RegExp(p.kind,'i')).test(p.name)?[el('small',' '+p.kind[0].toUpperCase()+p.kind.slice(1))]:[];
+    // Some schools, hospitals and places of worship have names that don't say what they are
+    const[say,word]=SAY[p.kind]||[],what=say&&!word.test(p.name)?[el('small',' '+say)]:[];
     return el('li',el('div',p.name,...what),el('span',far(p.m)))}));
   u.setAttribute('aria-label',title);s.append(u);
   return s;

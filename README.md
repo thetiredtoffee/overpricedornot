@@ -15,7 +15,7 @@ Asking prices are easy to find, but it's hard to tell if one is fair. So I made 
 
 - **One form, one answer.** Type a block and street, or a postal code, and the asking price. The answer is a plain yes or no, with the amount.
 - **The sales behind it.** Every dot on the line is a real sale. Compare with the same block, 500 m or 1 km, and drag the ring to try another price.
-- **What's around it.** Stations, bus stops, schools, food centres, markets, clinics, hospitals, malls, parks and places of worship, from 500 m to 5 km away.
+- **What's around it.** Stations, bus stops, schools, campuses, markets, supermarkets, food centres, clinics, hospitals, malls, parks and places of worship, from 500 m to 5 km away.
 - **Room for what records can't show.** Put your own price on the renovation, the view and any repairs.
 - **Every block.** More than 10,500 blocks with flats that HDB sold to owners are in the search. If a block has no recent sale, a yellow note says what was used instead.
 - **Fresh data for free.** The sales update themselves every day, and the site costs nothing to run.
@@ -51,8 +51,8 @@ I tested it on 13,798 sales from June to November 2026, using only the sales fro
 `tools/nearby.py` runs once a week and does the same for locations.
 
 - `public/postal.csv`: The postal code and location of each block. HDB's map uses its own street codes, so the script works out each street by matching block numbers.
-- `public/nearby.csv`: Stations, bus stops, schools, food centres, markets, clinics, hospitals, malls, parks and places of worship.
-- `tools/places.csv`: The part I checked by hand in December 2026: Malls, clinics, hospitals, places of worship, school locations and bus stop names.
+- `public/nearby.csv`: The places around the blocks, one per line.
+- `tools/places.csv`: The part I checked by hand in December 2026: Malls, supermarkets, clinics, hospitals, places of worship, school and campus locations and bus stop names.
 
 Contains information from [HDB resale flat prices](https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view) and [HDB property information](https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view), made available under the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence). Not affiliated with or endorsed by HDB.
 
@@ -65,6 +65,7 @@ The locations contain information from these datasets, under the same licence:
 - [MOH CHAS clinics](https://data.gov.sg/datasets/d_548c33ea2d99e29ec63a7cc9edcccedc/view)
 - [MOH Public Health Preparedness Clinics](https://data.gov.sg/datasets/d_d7865f18a9f49f7120f1fb6b3581bcd4/view)
 - [MOH institutions on the National Electronic Health Record](https://data.gov.sg/datasets/d_2864c425e22ddb89969585820629adf8/view)
+- [HSA licensed tobacco retailers](https://data.gov.sg/datasets/d_c5822c4f3e210a3b0625e49b3faaac09/view)
 - [MOE general information of schools](https://data.gov.sg/datasets/d_688b934f82c1059ed0a6993d2a829089/view)
 - [SLA national map polygons](https://data.gov.sg/datasets/d_29f066d67df3eae91df8a42f443863c8/view)
 - [URA Master Plan 2025 land use](https://data.gov.sg/datasets/d_a8c3546b26712e35021f3a681d0353ae/view)
