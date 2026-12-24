@@ -43,31 +43,50 @@
     <p>For each sale, the file gives the month, town, block, street, flat type, floor range, size, lease start and price. It has no unit numbers and no names.</p>
     <p>The list of blocks, their flat types and the year each was finished comes from <a href="https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view">HDB’s property information</a>, also on data.gov.sg.</p>
     <h3>How similar flats are picked</h3>
-    <p>All of them must be the same flat type in the same town. The search starts close and widens only if it finds fewer than 5 sales:</p>
+    <p>All of them must be the same flat type. The search starts close and widens only if it finds fewer than 5 sales:</p>
     <ul>
       <li><b>Same block:</b> Within 5 sqm of your size.</li>
-      <li><b>Same street:</b> Within 8 sqm, with a lease that started within 7 years of yours.</li>
-      <li><b>Same town:</b> The same size and lease limits, and within 6 floors of yours.</li>
+      <li><b>Within 500 m:</b> Within 8 sqm, with a lease that started within 7 years of yours.</li>
+      <li><b>Within 1 km:</b> The same size and lease limits.</li>
     </ul>
-    <p>If there still aren’t 5, you’ll see “Not enough sales to tell” instead of a guess.</p>
+    <p>The distance is a straight line between the middles of the two blocks. You can switch between the three yourself, as long as there are at least 5 sales to compare with. If you search for a whole street, it starts with sales on that street, and the distances are from the middle of it.</p>
+    <p>If there still aren’t 5 within 1 km, you’ll see “Not enough sales to tell” instead of a guess.</p>
     <h3>Blocks with no recent sale</h3>
     <p>Every block with flats that HDB sold to owners is in the search, and a yellow note appears when yours has no recent sale of that flat type. If one was sold earlier, the size and lease year come from that sale.</p>
-    <p>If none has been resold since 2017, the page uses a stand-in: The usual size of that flat type nearby, and a lease that starts the year after the block was finished. The price still comes from real sales on the same street or in the same town. Check the size and lease year against the listing.</p>
+    <p>If none has been resold since 2017, the page uses a stand-in: The usual size of that flat type nearby, and a lease that starts the year after the block was finished. The price still comes from real sales within 500 m or 1 km. Check the size and lease year against the listing.</p>
     <h3>How they’re made comparable</h3>
     <p>Each price is scaled to your flat’s size, then adjusted by 0.5% for every floor of difference. HDB gives floors in groups of three, so the middle one is used. Past sales aren’t adjusted for price changes in the market since then.</p>
     <h3>How the verdict is decided</h3>
     <p>The usual range covers the middle 80% of those adjusted prices. An asking price is called high only if it’s above that range and more than 5% over the middle price. It’s called low in the same way, in the other direction. Everything else is in the usual range.</p>
     <h2>Is it accurate?</h2>
-    <p>I tested it on all 13,798 sales from June to November 2026. Each one was estimated using only sales from the 12 months before it, then compared with the real price. For 208 of them, or 1.5%, there were too few sales to give an answer. These are the results for the rest.</p>
+    <p>I tested it on all 13,798 sales from June to November 2026. Each one was estimated using only sales from the 12 months before it, then compared with the real price. For 336 of them, or 2.4%, there were too few sales to give an answer. These are the results for the rest.</p>
     <table><thead><tr><th>Compared with</th><th>Share of answers</th><th>Typical miss</th><th class="n">Within 10%</th></tr></thead><tbody>
       <tr><td>Same block</td><td>14%</td><td>2.9%</td><td class="n">93%</td></tr>
-      <tr><td>Same street</td><td>75%</td><td>3.3%</td><td class="n">91%</td></tr>
-      <tr><td>Same town</td><td>12%</td><td>5.5%</td><td class="n">73%</td></tr>
-      <tr><td>All answers</td><td>100%</td><td>3.4%</td><td class="n">89%</td></tr>
+      <tr><td>Within 500 m</td><td>83%</td><td>3.4%</td><td class="n">91%</td></tr>
+      <tr><td>Within 1 km</td><td>4%</td><td>6.0%</td><td class="n">70%</td></tr>
+      <tr><td>All answers</td><td>100%</td><td>3.4%</td><td class="n">90%</td></tr>
     </tbody></table>
     <p>So it’s a good guide, but not an exact one. On a S$600,000 flat, a typical miss is about S$20,000. About 1 in 10 flats is off by more than 10%, which can come down to things the records don’t show.</p>
-    <p>A verdict of “above” isn’t proof of a bad deal either. In the same test, 9% of the prices that buyers really paid would have been called above, and 15% would have been called below.</p>
-    <p>Stand-ins are rougher. I tested them on 322 flats that were among the first to be resold in their block. The typical miss was 4.2%, and 87% were within 10%. The estimates ran about 3% low, so about 3 in 10 of the prices that buyers really paid would have been called above. Most of these blocks were new, and newer flats often sell for more.</p>
+    <p>A verdict of “above” isn’t proof of a bad deal either. In the same test, 9% of the prices that buyers really paid would have been called above, and 14% would have been called below.</p>
+    <p>Stand-ins are rougher. I tested them on 201 flats sold in the first month that their flat type was resold in the block. The typical miss was 4.3%, and 84% were within 10%. The estimates ran about 2% low, so about 1 in 4 of the prices that buyers really paid would have been called above. Most of these blocks were new, and newer flats often sell for more.</p>
+    <h2>What’s nearby</h2>
+    <p>Distances are straight lines from the middle of the block, so the walk is usually longer. They go to the nearest station exit for MRT and LRT, to the nearest edge for parks and most schools, and to a single point for everything else.</p>
+    <p>Stations, bus stops, markets, food centres and parks come from government data, which a script checks once a week. Malls, places of worship, school locations and bus stop names come from open map data that I went through in December 2026. A new or small one may be missing. Supermarkets, coffee shops and parks without a name are left out.</p>
+    <p>Don’t use these distances for Primary 1 registration. MOE goes by the school distance on <a href="https://www.onemap.gov.sg/">OneMap</a>.</p>
+    <h2 id="sources">Sources</h2>
+    <p>Besides the two HDB files above, the locations contain information from these datasets on data.gov.sg, accessed from 24 December 2026 under the <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence version 1.0</a>:</p>
+    <ul>
+      <li><a href="https://data.gov.sg/datasets/d_16b157c52ed637edd6ba1232e026258d/view">HDB existing buildings</a> (block locations and postal codes)</li>
+      <li><a href="https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view">LTA MRT station exits</a></li>
+      <li><a href="https://data.gov.sg/datasets/d_3f172c6feb3f4f92a2f47d93eed2908a/view">LTA bus stops</a></li>
+      <li><a href="https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view">NEA hawker centres</a></li>
+      <li><a href="https://data.gov.sg/datasets/d_68a42f09f350881996d83f9cd73ab02f/view">NEA government markets and hawker centres</a></li>
+      <li><a href="https://data.gov.sg/datasets/d_688b934f82c1059ed0a6993d2a829089/view">MOE general information of schools</a></li>
+      <li><a href="https://data.gov.sg/datasets/d_29f066d67df3eae91df8a42f443863c8/view">SLA national map polygons</a> (parks)</li>
+      <li><a href="https://data.gov.sg/datasets/d_a8c3546b26712e35021f3a681d0353ae/view">URA Master Plan 2025 land use</a> (school outlines, and to check places of worship)</li>
+    </ul>
+    <p>Malls, places of worship, school locations and bus stop names also use data from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a> and Esri Community Maps contributors. The combined list of places is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</p>
+    <p>None of these organisations endorse this site.</p>
     <h2>What it can’t see</h2>
     <p>The records don’t show renovation, view, facing, noise or condition, so you can put your own price on those. Sales are dated by when they were registered, which is after the price was agreed, so very recent changes in the market show up late.</p>
     <h2>Who made it</h2>

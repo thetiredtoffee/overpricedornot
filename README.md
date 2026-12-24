@@ -13,13 +13,14 @@ Is this HDB resale flat overpriced? Type in the block and the asking price, and 
 
 Asking prices are easy to find, but it's hard to tell if one is fair. So I made one page that answers that question.
 
-- **One form, one answer.** Type a block, street and asking price. The answer is a plain yes or no, with the amount.
-- **The sales behind it.** Every dot on the line is a real sale nearby. Drag the ring to try another price.
+- **One form, one answer.** Type a block and street, or a postal code, and the asking price. The answer is a plain yes or no, with the amount.
+- **The sales behind it.** Every dot on the line is a real sale. Compare with the same block, 500 m or 1 km, and drag the ring to try another price.
+- **What's around it.** Stations, bus stops, schools, markets, food centres, malls, parks and places of worship, from 500 m to 5 km away.
 - **Room for what records can't show.** Put your own price on the renovation, the view and any repairs.
 - **Every block.** More than 10,500 blocks with flats that HDB sold to owners are in the search. If a block has no recent sale, a yellow note says what was used instead.
 - **Fresh data for free.** The sales update themselves every day, and the site costs nothing to run.
 
-![On a phone: The form, the answer with its price line, and the yellow note for a block that has not been resold](docs/phone.png)
+![On a phone: The form, the answer for a block with no recent sale, and what's nearby](docs/phone.png)
 
 A short guide opens on the first visit:
 
@@ -29,7 +30,7 @@ It's free, with no accounts, ads or tracking. The comparison runs in the browser
 
 ## How it works
 
-1. It finds sales of the same flat type from about the last 12 months. It looks in the same block first, then the same street, then the same town, and stops once it has at least 5.
+1. It finds sales of the same flat type from about the last 12 months. It looks in the same block first, then within 500 m, then within 1 km, and stops once it has at least 5. You can switch between them.
 2. Each sale is adjusted to your flat's size and floor.
 3. The middle 80% of those prices is the usual range. An asking price is "above" if it's over that range and more than 5% over the middle price. "Below" works the same way.
 
@@ -37,7 +38,7 @@ If a block has no recent sale, the page says so and uses the nearest match. If n
 
 ## How accurate is it?
 
-I tested it on 13,798 sales from June to November 2026, using only the sales from the 12 months before each one. The typical miss was 3.4%, and 89% were within 10%. The records don't show renovation, view, facing or condition, so treat it as a guide and not a valuation.
+I tested it on 13,798 sales from June to November 2026, using only the sales from the 12 months before each one. The typical miss was 3.4%, and 90% were within 10%. An older version widened to the same street and then the whole town, which got 89%. The records don't show renovation, view, facing or condition, so treat it as a guide and not a valuation.
 
 ## Data
 
@@ -47,7 +48,26 @@ I tested it on 13,798 sales from June to November 2026, using only the sales fro
 - `public/blocks.csv`: Blocks and flat types with no sale in that time.
 - `public/data.json`: The date the data was last checked.
 
+`tools/nearby.py` runs once a week and does the same for locations.
+
+- `public/postal.csv`: The postal code and location of each block. HDB's map uses its own street codes, so the script works out each street by matching block numbers.
+- `public/nearby.csv`: Stations, bus stops, schools, markets, food centres, malls, parks and places of worship.
+- `tools/places.csv`: The part I checked by hand in December 2026: Malls, places of worship, school locations and bus stop names.
+
 Contains information from [HDB resale flat prices](https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view) and [HDB property information](https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view), made available under the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence). Not affiliated with or endorsed by HDB.
+
+The locations contain information from these datasets, under the same licence:
+
+- [HDB existing buildings](https://data.gov.sg/datasets/d_16b157c52ed637edd6ba1232e026258d/view)
+- [LTA MRT station exits](https://data.gov.sg/datasets/d_b39d3a0871985372d7e1637193335da5/view)
+- [LTA bus stops](https://data.gov.sg/datasets/d_3f172c6feb3f4f92a2f47d93eed2908a/view)
+- [NEA hawker centres](https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view)
+- [NEA government markets and hawker centres](https://data.gov.sg/datasets/d_68a42f09f350881996d83f9cd73ab02f/view)
+- [MOE general information of schools](https://data.gov.sg/datasets/d_688b934f82c1059ed0a6993d2a829089/view)
+- [SLA national map polygons](https://data.gov.sg/datasets/d_29f066d67df3eae91df8a42f443863c8/view)
+- [URA Master Plan 2025 land use](https://data.gov.sg/datasets/d_a8c3546b26712e35021f3a681d0353ae/view)
+
+`tools/places.csv` and `public/nearby.csv` also contain data from © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [Overture Maps Foundation](https://docs.overturemaps.org/attribution/) and Esri Community Maps contributors, so those two files are available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
 
 ## Run it yourself
 
@@ -55,6 +75,7 @@ Plain HTML, CSS and JavaScript, with no build step.
 
 ```
 python3 tools/refresh.py public
+python3 tools/nearby.py public
 python3 -m http.server -d public
 ```
 

@@ -42,7 +42,7 @@
       </div>
       <div class="card">
         <div class="find">
-          <label for="where">Block and street</label>
+          <label for="where">Block and street, or postal code</label>
           <input id="where" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" placeholder="Try 619 Woodlands" spellcheck="false" />
           <div id="opts" role="listbox" aria-label="Matching blocks" hidden></div>
         </div>
@@ -64,6 +64,11 @@
       <p class="note" id="note" hidden></p>
       <p class="note" id="stale" hidden></p>
       <noscript><p>This page needs JavaScript to compare the sales.</p></noscript>
+      <fieldset id="reach" class="seg" hidden><legend>Compare with</legend><div>
+        <label><input type="radio" name="reach" value="own"><span><b id="own">This block</b><small></small></span></label>
+        <label><input type="radio" name="reach" value="500"><span><b>Within 500 m</b><small></small></span></label>
+        <label><input type="radio" name="reach" value="1000"><span><b>Within 1 km</b><small></small></span></label>
+      </div></fieldset>
       <svg id="chart" role="group" aria-label="Similar sales along a price line"></svg>
       <p id="tip"></p>
     </section>
@@ -86,7 +91,21 @@
       </section>
     </div>
 
-    <p class="fine src">Example asking prices are made up. The flats and sales are real. This is a guide, not a valuation. Contains information from <a href="https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view">HDB resale flat prices</a> and <a href="https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view">HDB property information</a>, accessed <span id="checked">recently</span> from data.gov.sg under the <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence version 1.0</a>. Not endorsed by HDB.</p>
+    <section id="near" hidden>
+      <h2>What’s nearby</h2>
+      <p id="from"></p>
+      <fieldset id="within" class="seg"><legend>How far</legend><div>
+        <label><input type="radio" name="within" value="500"><span><b>500 m</b></span></label>
+        <label><input type="radio" name="within" value="1000" checked><span><b>1 km</b></span></label>
+        <label><input type="radio" name="within" value="2000"><span><b>2 km</b></span></label>
+        <label><input type="radio" name="within" value="3000"><span><b>3 km</b></span></label>
+        <label><input type="radio" name="within" value="5000"><span><b>5 km</b></span></label>
+      </div></fieldset>
+      <div id="places"></div>
+      <p class="fine">Markets and food centres are the ones in NEA’s list. Supermarkets, coffee shops and small parks without a name aren’t included. Malls, schools and places of worship were checked in December 2026, and a few may be missing. For Primary 1 registration, use the school distance on <a href="https://www.onemap.gov.sg/">OneMap</a>.</p>
+    </section>
+
+    <p class="fine src">Example asking prices are made up. The flats and sales are real. This is a guide, not a valuation. Contains information from <a href="https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view">HDB resale flat prices</a> and <a href="https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view">HDB property information</a>, accessed <span id="checked">recently</span> from data.gov.sg under the <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence version 1.0</a>. Not endorsed by HDB. Locations and nearby places also come from HDB, LTA, NEA, MOE and SLA data on data.gov.sg, and from © OpenStreetMap contributors, Overture Maps Foundation and Esri Community Maps. <a href="/about/#sources">All sources</a></p>
   </main>
   <footer class="foot"><div>
     <nav aria-label="Footer"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:contact@thetiredtoffee.com">Contact</a><button type="button" id="theme" aria-pressed="false">Lights off</button></nav>
@@ -97,9 +116,9 @@
     <h2 id="gh" tabindex="-1" autofocus>Is the asking price fair?</h2>
     <ul>
       <li><svg viewBox="0 0 104 72" aria-hidden="true"><rect x="30" y="14" width="56" height="58" fill="var(--wall)"/><rect x="16" y="14" width="14" height="58" fill="var(--side)"/><g fill="var(--win)"><path d="M36 21h10v7H36zM53 21h10v7H53zM70 21h10v7H70zM36 37h10v7H36zM70 37h10v7H70zM36 53h10v7H36zM53 53h10v7H53zM70 53h10v7H70z"/></g><rect x="51" y="35" width="14" height="11" fill="#ffc83d" stroke="var(--skyink)" stroke-width="2"/></svg>
-        <div><b>Enter the flat</b><p>Type the block and street, then the asking price. Check that the floor and size are right.</p></div></li>
+        <div><b>Enter the flat</b><p>Type the block and street or the postal code, then the asking price. Check that the floor and size are right.</p></div></li>
       <li><svg viewBox="0 0 104 72" aria-hidden="true"><path d="M12 48H92" stroke="var(--far)" stroke-width="7" stroke-linecap="round"/><path d="M24 48H62" stroke="var(--teal)" stroke-width="7" stroke-linecap="round"/><g fill="var(--teal)"><circle cx="28" cy="36" r="4"/><circle cx="42" cy="36" r="4"/><circle cx="42" cy="27" r="4"/><circle cx="56" cy="36" r="4"/></g><path d="M80 18V40" stroke="var(--skyink)" stroke-width="2.5"/><circle cx="80" cy="48" r="7" fill="var(--card)" stroke="var(--skyink)" stroke-width="4"/></svg>
-        <div><b>Read the price line</b><p>The dots are real sales nearby. The thick part is the usual range. Drag the ring to try another price.</p></div></li>
+        <div><b>Read the price line</b><p>The dots are real sales. Compare with the same block, 500 m or 1 km. The thick part is the usual range. Drag the ring to try another price.</p></div></li>
       <li><svg viewBox="0 0 104 72" aria-hidden="true"><g stroke="var(--skyink)" stroke-width="4" stroke-linecap="round"><path d="M20 24h14M27 17v14M20 50h14"/></g><rect x="46" y="14" width="44" height="20" rx="3" fill="var(--card)"/><rect x="46" y="40" width="44" height="20" rx="3" fill="var(--card)"/><path d="M66 24h16M58 50h24" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/></svg>
         <div><b>Add what records can’t show</b><p>Put your own price on the renovation, the view and any repairs.</p></div></li>
     </ul>
