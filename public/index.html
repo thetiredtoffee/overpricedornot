@@ -84,9 +84,8 @@
         <p class="fine">CPF savings and an HDB loan only count up to HDB’s value for the flat. If the price is higher, the difference is cash. <a href="https://www.hdb.gov.sg/residential/buying-a-flat/buying-procedure-for-resale-flats/plan-source-and-contract/mode-of-financing">HDB on paying for a resale flat</a></p>
       </section>
       <section id="list">
-        <h2 id="count"></h2>
+        <div class="order"><h2 id="count"></h2><select id="sort" aria-label="Sort by"><option value="near">Distance, nearest first</option><option value="low">Floor, lowest first</option><option value="high">Floor, highest first</option><option value="less">Price, lowest first</option><option value="most">Price, highest first</option><option value="new">Date, newest first</option></select></div>
         <p id="how"></p>
-        <div class="order"><label for="sort">Sort by</label><select id="sort"><option value="near">Distance, nearest first</option><option value="low">Floor, lowest first</option><option value="high">Floor, highest first</option><option value="less">Price, lowest first</option><option value="most">Price, highest first</option><option value="new">Date, newest first</option></select></div>
         <div id="sales" role="region" aria-label="Similar sales"><table><thead><tr><th>Sold</th><th>Flat</th><th>Floor</th><th class="n">Price</th></tr></thead><tbody id="rows"></tbody></table></div>
       </section>
     </div>

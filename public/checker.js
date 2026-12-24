@@ -128,7 +128,7 @@ function rows(){
     price.className='n';when.className='when';
     return el('tr',el('td',mon(d.month)),el('td','Blk '+d.block+(wide?' '+nice(d.street):', '+sqm),
       el('small',wide?sqm+', '+(d.away?far(d.away)+'\u00a0away':'same\u00a0block'):'',when)),el('td',d.storey+' to '+(d.storey+2)),price)}));
-  $('sales').scrollTop=0;ten($('sales'));
+  $('sales').scrollTop=0;trim($('sales'));
 }
 // Each sale is a dot on the price line. The ring is the asking price and can be dragged.
 const HINT=matchMedia('(pointer:coarse)').matches?'Each dot is one sale. Slide a finger across the dots or use the arrows to see each one. Drag the ring to try another price.':'Each dot is one sale. Point at a dot or use the arrows to see it, or drag the ring to try another price.';
@@ -240,7 +240,7 @@ function near(){
   $('from').textContent='Straight-line distances from '+(at.block?'Block '+place(at):'the middle of '+nice(at.street))+'. The walk is usually longer.';
   const l=N.map(p=>({...p,m:Math.min(...p.at.map(x=>metres(here,x)))})).sort((a,b)=>a.m-b.m);
   $('places').replaceChildren(...KINDS.map(([kind,title])=>group(kind,title,l.filter(p=>p.group===kind),max)));
-  document.querySelectorAll('#places ul').forEach(ten);
+  document.querySelectorAll('#places ul').forEach(trim);
 }
 const el=(tag,...c)=>{const e=document.createElement(tag);e.append(...c);return e};
 function group(kind,title,l,max){
@@ -255,14 +255,19 @@ function group(kind,title,l,max){
   u.setAttribute('aria-label',title);s.append(u);
   return s;
 }
-// Lists show 10 at a time and scroll for the rest
-function ten(box){
-  const l=box.querySelectorAll('li,tbody tr'),more=l.length>10;
-  box.classList.toggle('long',more);box.style.maxHeight='';
-  if(more){box.tabIndex=0;box.style.maxHeight=l[10].getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop+'px'}else box.removeAttribute('tabindex');
+// Lists show 5 and scroll for the rest. Next to the "worth it" section, the sales run down to where that section ends.
+function trim(box){
+  const l=[...box.querySelectorAll('li,tbody tr')];if(!l.length)return;
   let h=box.nextElementSibling;
-  if(!h?.classList.contains('hint')){h=el('p');h.className='hint';box.after(h)}
-  h.hidden=!more;h.textContent='Scroll the list to see '+(l.length-10)+' more';
+  if(!h?.classList.contains('hint')){h=el('p','Scroll');h.className='hint';box.after(h)}
+  box.classList.add('long');box.style.maxHeight='';h.hidden=false;
+  const top=box.getBoundingClientRect().top-box.scrollTop,end=x=>x.getBoundingClientRect().bottom-top,side=$('worth').lastElementChild;
+  let room=end(l[4]||l.at(-1));
+  if(box.id==='sales'&&$('worth').offsetTop===$('list').offsetTop)room=end(side)-h.offsetHeight;
+  const more=l.filter(x=>end(x)>room+1).length;
+  h.hidden=!more;if(!more){box.classList.remove('long');box.removeAttribute('tabindex');return}
+  h.textContent='Scroll the list to see '+more+' more';
+  box.tabIndex=0;box.style.maxHeight=room+'px';
 }
 $('within').addEventListener('change',near);
 $('reach').addEventListener('change',e=>{reach=e.target.value;$('sort').value='';show()});
@@ -314,7 +319,7 @@ $('sort').addEventListener('change',rows);
 const X=['reno','view','fix'];
 X.forEach(i=>$(i).addEventListener('input',()=>{const v=plus(i);$(i).value=v?v.toLocaleString('en-SG'):'';worth()}));
 const ro=new ResizeObserver(()=>{if(!hold&&$('chart').clientWidth!==scale?.w)draw()});ro.observe($('out'));
-new ResizeObserver(()=>document.querySelectorAll('#places ul,#sales').forEach(ten)).observe($('places'));$('tip').textContent=HINT;
+const lists=new ResizeObserver(()=>document.querySelectorAll('#places ul,#sales').forEach(trim));['places','wp','yours'].forEach(i=>lists.observe($(i)));$('tip').textContent=HINT;
 const set=o=>{at={town:o.town,street:o.street,block:o.block};$('where').value=place(at);details();if(o.type){$('type').value=o.type;details(true)}['ask','sqm','floor','lease',...X].forEach(i=>{if(o[i])$(i).value=o[i]});comma();show()};
 // Examples: A real flat from the records each time, with a made-up asking price around what it usually sells for.
 const EG=[['WOODLANDS DR 52','619','4 ROOM'],['ANG MO KIO AVE 4','631','3 ROOM'],['PUNGGOL WALK','308C','5 ROOM'],['DAWSON RD','88','4 ROOM'],['PASIR RIS ST 12','101','EXECUTIVE']];

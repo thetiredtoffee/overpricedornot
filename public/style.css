@@ -101,6 +101,7 @@ select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg
 #places li{display:flex;justify-content:space-between;gap:14px;padding:9px 0 6px;border-bottom:1px solid var(--hair);font-size:1.0625rem;line-height:1.35}
 #places p b{color:var(--ink)}#rows small{display:block;font-size:1rem;color:var(--muted)}#rows :is(td:first-child,td:nth-child(3)){white-space:nowrap}
 .when{display:none}
+#rows td{padding-block:9px 6px;font-size:1rem;line-height:1.35}#rows td:nth-child(2){width:100%}
 #sales th{position:sticky;top:0;background:var(--paper);box-shadow:inset 0 -1px var(--hair);border:0}
 #places li small{color:var(--muted);font-size:.95rem;margin-left:4px}
 #places li>span{flex:none;white-space:nowrap;font-weight:700}
@@ -123,8 +124,10 @@ th,td{padding:12px 14px 9px 0;border-bottom:1px solid var(--hair);vertical-align
 .step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:14px;align-items:center;margin-top:14px}
 .step button{height:48px;border:1.5px solid var(--edge);border-radius:5px;background:none;color:var(--ink);cursor:pointer;padding:11px}
 .step button:hover{background:var(--tint)}.step svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.order{display:flex;align-items:center;gap:12px;margin-bottom:6px}.order label{flex:none;margin:0}.order select{max-width:18rem}
-.long{overflow-y:auto;border-bottom:1.5px solid var(--edge);padding-right:10px}
+.order{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.order select{width:auto}
+@media(min-width:901px){.order select{margin-top:-10px}}
+.long{overflow-y:scroll;border-bottom:1.5px solid var(--edge);padding-right:10px}
+#places .long{padding-right:10px}
 .long::-webkit-scrollbar{width:6px}.long::-webkit-scrollbar-thumb{background:var(--edge);border-radius:3px}
 @supports not selector(::-webkit-scrollbar){.long{scrollbar-width:thin;scrollbar-color:var(--edge) transparent}}
 .hint{padding-top:8px;font-size:1rem;color:var(--muted)}
@@ -133,7 +136,7 @@ th,td{padding:12px 14px 9px 0;border-bottom:1px solid var(--hair);vertical-align
 .fine a{color:var(--teal);text-underline-offset:3px}
 
 @media(max-width:900px){.scene{grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:12px}#flat{height:250px}.say{padding:28px 0 32px}.card{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.more{grid-column:1/-1}.go{grid-column:1/-1;grid-row:3;height:56px}.eg{grid-column:1/-1;grid-row:4;margin-top:-8px}.two{grid-template-columns:minmax(0,1fr)}#places{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){#verdict{min-height:2.04em}#why{min-height:5.8em}.scene{display:block}.say{padding:26px 0 0}h1.page{font-size:clamp(3rem,16vw,4.5rem);margin-bottom:14px}.say p,#why{font-size:1.125rem}#flat{height:190px;margin-top:6px}.card{grid-template-columns:minmax(0,1fr);padding:18px 16px;gap:16px;margin-inline:-8px}.card>*{grid-row:auto!important}.more{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) 138px}td{font-size:1rem}th,td{padding-right:9px}#sales :is(th,td):first-child{display:none}#rows td:nth-child(2){width:100%}.when{display:inline}form::before{bottom:150px}#places{grid-template-columns:minmax(0,1fr);gap:26px}.step{gap:10px}#tip{min-height:5.8em}.seg span{padding-inline:4px}.seg b{font-size:.95rem;letter-spacing:-.02em;white-space:nowrap}}
+@media(max-width:600px){#verdict{min-height:2.04em}#why{min-height:5.8em}.scene{display:block}.say{padding:26px 0 0}h1.page{font-size:clamp(3rem,16vw,4.5rem);margin-bottom:14px}.say p,#why{font-size:1.125rem}#flat{height:190px;margin-top:6px}.card{grid-template-columns:minmax(0,1fr);padding:18px 16px;gap:16px;margin-inline:-8px}.card>*{grid-row:auto!important}.more{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) 138px}td{font-size:1rem}th,td{padding-right:9px}#sales :is(th,td):first-child{display:none}.when{display:inline}form::before{bottom:150px}#places{grid-template-columns:minmax(0,1fr);gap:26px}.step{gap:10px}#tip{min-height:5.8em}.seg span{padding-inline:4px}.seg b{font-size:.95rem;letter-spacing:-.02em;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Header and footer */
