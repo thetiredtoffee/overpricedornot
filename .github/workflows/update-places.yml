@@ -1,0 +1,29 @@
+name: Update places
+
+# Block locations and nearby places change slowly, so once a week is enough
+on:
+  schedule:
+    - cron: '53 21 * * 6' # Sunday, 5:53 AM in Singapore
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Shared with the sales update so the two never push at the same time
+concurrency: update-sales
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tools/nearby.py public
+      - name: Save if anything changed
+        run: |
+          git add public/postal.csv public/nearby.csv
+          git diff --cached --quiet && exit 0
+          git config user.name thetiredtoffee
+          git config user.email 97037464+thetiredtoffee@users.noreply.github.com
+          git commit -m "Update nearby places"
+          git push
