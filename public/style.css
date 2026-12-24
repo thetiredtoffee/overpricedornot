@@ -73,9 +73,9 @@ select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg
 /* The answer */
 #out{padding-top:clamp(44px,6vw,72px);scroll-margin-top:0}
 #verdict{font-size:clamp(2.1rem,4.8vw,3.6rem);letter-spacing:-.04em;line-height:1.02;max-width:18em}
-#why{font-size:1.25rem;line-height:1.45;margin-top:16px;max-width:46em}
+#why{font-size:1.25rem;line-height:1.45;margin-top:16px}
 #chart{touch-action:pan-y;display:block;width:100%;margin-top:30px;overflow:visible;user-select:none;-webkit-user-select:none}
-#out .note{margin-top:18px;padding:13px 18px 10px;background:var(--note);border-radius:6px;font-size:1.0625rem;line-height:1.5;max-width:52em}
+#out .note{margin-top:18px;padding:13px 18px 10px;background:var(--note);border-radius:6px;font-size:1.0625rem;line-height:1.5}
 #chart text{font:400 16px Overpass,sans-serif;fill:var(--muted)}
 #chart .big{font-weight:800;font-size:17px;fill:var(--paper)}#chart .end{font-weight:700;fill:var(--ink)}
 #chart .knob{cursor:grab;touch-action:none;outline:none}#chart .knob:active{cursor:grabbing}
@@ -131,7 +131,7 @@ th,td{padding:12px 14px 9px 0;border-bottom:1px solid var(--hair);vertical-align
 .long::-webkit-scrollbar{width:6px}.long::-webkit-scrollbar-thumb{background:var(--edge);border-radius:3px}
 @supports not selector(::-webkit-scrollbar){.long{scrollbar-width:thin;scrollbar-color:var(--edge) transparent}}
 .hint{padding-top:8px;font-size:1rem;color:var(--muted)}
-.fine{font-size:1rem;line-height:1.5;color:var(--muted);max-width:62em}
+.fine{font-size:1rem;line-height:1.5;color:var(--muted)}
 .fine{margin-top:18px}.src{margin-top:56px}.src+.src{margin-top:18px}
 .fine a{color:var(--teal);text-underline-offset:3px}
 
