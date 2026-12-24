@@ -87,7 +87,7 @@
         <h2 id="count"></h2>
         <p id="how"></p>
         <div class="order"><label for="sort">Sort by</label><select id="sort"><option value="near">Distance, nearest first</option><option value="low">Floor, lowest first</option><option value="high">Floor, highest first</option><option value="less">Price, lowest first</option><option value="most">Price, highest first</option><option value="new">Date, newest first</option></select></div>
-        <ul id="rows" aria-label="Similar sales"></ul>
+        <div id="sales" role="region" aria-label="Similar sales"><table><thead><tr><th>Sold</th><th>Flat</th><th>Floor</th><th class="n">Price</th></tr></thead><tbody id="rows"></tbody></table></div>
       </section>
     </div>
 
