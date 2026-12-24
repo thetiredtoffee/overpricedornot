@@ -145,6 +145,8 @@ th,td{padding:12px 14px 9px 0;border-bottom:1px solid var(--hair);vertical-align
 .name{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;color:var(--ink);text-decoration:none;padding:12px 0}
 .nav{display:flex;gap:24px}
 .nav a,.nav button,.foot a,.foot button{font:700 1rem/1.5 Overpass,sans-serif;color:var(--muted);background:none;border:0;padding:12px 0;cursor:pointer;text-decoration:none}
+/* Wide enough for both labels, so the menu stays put when it switches */
+.nav #theme{min-width:4.6em;text-align:right;white-space:nowrap}
 .nav a:hover,.nav button:hover,.nav a[aria-current],.foot a:hover,.foot button:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .foot{margin-top:56px;padding-block:20px 40px;color:var(--muted)}
 .foot>div{border-top:1px solid var(--hair);padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 28px}
@@ -182,4 +184,6 @@ dialog .go{width:100%;height:54px}
 .text .date{color:var(--muted);font-size:1rem}
 @media(max-width:600px){.top{min-height:68px}.nav{gap:20px}dialog{padding:24px 20px 20px}dialog h2{font-size:1.7rem}dialog li{grid-template-columns:80px minmax(0,1fr);gap:14px}dialog li svg{width:80px;height:56px}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media(max-width:430px){.top{gap:8px}.name{font-size:1.05rem;white-space:nowrap}.nav{flex:none;gap:12px}.nav a,.nav button{font-size:.9rem}}
+@media(max-width:359px){.name{font-size:.95rem}.nav{gap:9px}.nav a,.nav button{font-size:.8rem}}
 @media(max-width:340px){.seg b{white-space:normal}}

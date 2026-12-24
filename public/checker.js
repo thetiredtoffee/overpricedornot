@@ -29,7 +29,7 @@ const quiet=()=>at.block&&E[at.block+'|'+at.street]||[];
 function details(typed){
   if(!typed){
     const t=local().map(d=>d.type),e=quiet(),old=e.reduce((a,b)=>b.last>a.last||b.last===a.last&&b.type==='4 ROOM'?b:a,e[0]),v=uniq([...t,...e.map(d=>d.type)]).sort();
-    fill('type',v,ty,v.includes(val('type'))?val('type'):t.length?mode(t):old.type);
+    fill('type',v,s=>ty(s).replace(/-[rg]/,m=>m.toUpperCase()),v.includes(val('type'))?val('type'):t.length?mode(t):old.type);
   }
   const t=local().filter(d=>d.type===val('type')),e=quiet().find(d=>d.type===val('type'));
   if(t.length){$('sqm').value=mode(t.map(d=>d.sqm));$('lease').value=mode(t.map(d=>d.lease))}
@@ -62,7 +62,7 @@ const WITHIN={500:'within 500 m',1000:'within 1 km'};
 // Which sales to compare with. A choice with fewer than 5 sales can't be picked.
 function choices(r){
   $('reach').hidden=!r.count;if(!r.count)return;
-  $('own').textContent=r.a.block?'This block':'This street';
+  $('own').textContent=r.a.block?'This Block':'This Street';
   document.querySelectorAll('#reach input').forEach(i=>{
     const c=r.count[i.value];i.disabled=c<5;i.checked=i.value===r.tier;
     i.parentNode.querySelector('small').textContent=c+(c===1?' sale':' sales');
@@ -74,12 +74,12 @@ function show(){
   note(r);choices(r);near();
   $('chart').style.display=ok?'':'none';$('two').hidden=$('step').hidden=!ok;
   if(!ok){
-    $('verdict').textContent=r.missing?'Fill in the rest of the flat':'Not enough sales to tell';
+    $('verdict').textContent=r.missing?'Fill In the Rest of the Flat':'Not Enough Sales to Tell';
     $('why').textContent=r.missing?'The price, size, floor and lease year are all needed.':'Fewer than 5 similar flats sold '+(spot()?'within 1 km':'in this block')+' since '+mon(D.at(-1).month)+'. Any answer would be a guess.';
     return;
   }
   answer();
-  $('count').textContent=r.s.length+' similar sales';
+  $('count').textContent=r.s.length+' Similar Sales';
   const from=r.a.block?'Block '+r.a.block:'the middle of '+nice(r.a.street),few=r.count.own<5;
   $('how').textContent=(r.tier==='own'?r.a.block?'All in Block '+r.a.block+'.':'All on '+nice(r.a.street)+'.':(few?'Too few '+(r.a.block?'in Block '+r.a.block:'on this street')+' alone, so this uses sales ':'Sales ')+WITHIN[r.tier]+' of '+(few&&r.a.block?'it':from)+'.')+
     ' Same flat type, similar size'+(r.tier==='own'&&r.a.block?'':' and lease')+', sold since '+mon(D.at(-1).month)+'. The price line above evens out floor and size.';
@@ -111,7 +111,7 @@ const plus=i=>+val(i).replace(/\D/g,'');
 function worth(){
   const r=res;if(!r?.s)return;
   const under=r.s.filter(d=>d.adj<r.a.ask).length,all=r.s.length;
-  $('wh').textContent=r.band==='above'?'Is it worth the extra?':r.band==='below'?'Why is it cheaper?':'Is it worth it to you?';
+  $('wh').textContent=r.band==='above'?'Is It Worth the Extra?':r.band==='below'?'Why Is It Cheaper?':'Is It Worth It to You?';
   $('wp').textContent=(under===all?'All '+all+' similar flats':under===0?'None of the '+all+' similar flats':under+' of the '+all+' similar flats')+' sold for less than this, after evening out floor and size. '+
     (r.band==='above'?'So this one should be nicer than most of them.':r.band==='below'?'Find out why before you celebrate.':'So it should be about as nice as a typical one.')+' Put your own price on what the records can\u2019t show.';
   const x=r.mid+plus('reno')+plus('view')-plus('fix'),g=x-r.a.ask,none=!plus('reno')&&!plus('view')&&!plus('fix');
@@ -150,7 +150,7 @@ function draw(){
   `<circle id="hit" r="${R+4}" fill="none" stroke="var(--ink)" stroke-width="2.5" visibility="hidden"/>
   <path d="M6 ${y}H${w-6}" stroke="var(--hair)" stroke-width="12" stroke-linecap="round"/><path d="M${a} ${y}H${b}" stroke="var(--teal)" stroke-width="12" stroke-linecap="round"/>`+
   (wide?`<text class="end" x="${a-6}" y="${y+34}">${k(r.lo)}</text><text class="end" x="${b+6}" y="${y+34}" text-anchor="end">${k(r.hi)}</text>`:`<text class="end" x="${mid}" y="${y+34}" text-anchor="middle">${k(r.lo)} to ${k(r.hi)}</text>`)+
-  `<text x="${mid}" y="${b-a>380?y+34:y+56}" text-anchor="middle">Usual range</text>
+  `<text x="${mid}" y="${b-a>380?y+34:y+56}" text-anchor="middle">Usual Range</text>
   <g class="knob" tabindex="0" role="slider" aria-label="Asking price" aria-valuemin="${Math.round(lo)}" aria-valuemax="${Math.round(hi)}">
   <circle cx="0" cy="${y}" r="34" fill="transparent"/><path d="M0 36V${y-14}" stroke="var(--ink)" stroke-width="2.5"/><circle class="ring" cx="0" cy="${y}" r="13" fill="var(--paper)" stroke="var(--ink)" stroke-width="6"/>
   <g class="tag"><rect y="4" height="34" rx="5" fill="var(--ink)"/><text class="big" y="28" text-anchor="middle"></text></g></g>`;
@@ -232,7 +232,7 @@ function scene(){
 // What is around the block. Each place has one or more points (station exits, school and park edges) and the nearest one counts.
 const KINDS=[['station','MRT & LRT'],['bus','Bus Stops'],['school','Primary & Secondary Schools'],['tertiary','Post-Secondary Institutions (JCs, Polytechnics, ITE, Universities)'],['food','Markets, Supermarkets & Food Centres'],['health','Clinics & Hospitals'],['mall','Malls'],['park','Parks'],['worship','Places of Worship']];
 const GROUP={primary:'school',secondary:'school',both:'school',supermarket:'food',clinic:'health',polyclinic:'health',hospital:'health',community:'health',mental:'health',mosque:'worship',church:'worship',temple:'worship',gurdwara:'worship',synagogue:'worship'};
-const SAY={primary:['Primary',/primary/i],secondary:['Secondary',/secondary/i],both:['Primary & Secondary',/primary/i],food:['Food centre or market',/market|food|hawker/i],community:['Community hospital',/community/i],mosque:['Mosque',/masjid|mosque/i],church:['Church',/church/i],temple:['Temple',/temple/i],gurdwara:['Gurdwara',/gurdwara/i],synagogue:['Synagogue',/synagogue/i]};
+const SAY={primary:['Primary',/primary/i],secondary:['Secondary',/secondary/i],both:['Primary & Secondary',/primary/i],food:['Food Centre or Market',/market|food|hawker/i],community:['Community Hospital',/community/i],mosque:['Mosque',/masjid|mosque/i],church:['Church',/church/i],temple:['Temple',/temple/i],gurdwara:['Gurdwara',/gurdwara/i],synagogue:['Synagogue',/synagogue/i]};
 let N=null,seen='';
 function near(){
   const here=spot();$('near').hidden=!here;if(!here||!N)return;
@@ -288,7 +288,7 @@ function look(){
   }
   on=0;$('opts').replaceChildren(...(msg?[Object.assign(document.createElement('div'),{textContent:msg})]:[]),...hits.map((p,i)=>{
     const o=document.createElement('div'),b=document.createElement('b'),c=document.createElement('span');
-    o.id='o'+i;o.setAttribute('role','option');b.textContent=p.block?place(p):'All of '+nice(p.street);c.textContent=nice(p.town)+(t.some(w=>/^\d{4,6}$/.test(w)&&p.postal?.startsWith(w))?' '+p.postal:'');o.append(b,c);
+    o.id='o'+i;o.setAttribute('role','option');b.textContent=p.block?place(p):'All Of '+nice(p.street);c.textContent=nice(p.town)+(t.some(w=>/^\d{4,6}$/.test(w)&&p.postal?.startsWith(w))?' '+p.postal:'');o.append(b,c);
     o.addEventListener('pointerdown',e=>{e.preventDefault();pick(p)});return o}));
   open(t.length>0);mark();
 }
@@ -354,5 +354,5 @@ Promise.all(['sales.csv','blocks.csv','data.json','postal.csv'].map(load)).then(
   load('nearby.csv').then(t=>{
     N=t.trim().split('\n').slice(1).map(l=>{const[kind,p,...name]=l.split(',');return{kind,group:GROUP[kind]||kind,name:name.join(','),at:p.split(';').map(x=>x.split(' ').map(Number))}});near();
   }).catch(()=>{$('from').textContent='The places nearby didn\u2019t load. Reload the page to try again.'});
-}).catch(()=>{$('verdict').textContent='The sales didn\u2019t load';$('why').textContent='Reload the page to try again.'});
+}).catch(()=>{$('verdict').textContent='The Sales Didn\u2019t Load';$('why').textContent='Reload the page to try again.'});
 }

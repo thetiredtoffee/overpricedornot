@@ -2,23 +2,23 @@
 
 Is this HDB resale flat overpriced? Type in the block and the asking price, and see how it compares with what similar flats nearby really sold for.
 
-**Try it: [overpricedornot.thetiredtoffee.com](https://overpricedornot.thetiredtoffee.com)**
+**Try It: [overpricedornot.thetiredtoffee.com](https://overpricedornot.thetiredtoffee.com)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/desktop-dark.png">
   <img src="docs/desktop-light.png" alt="The price checker showing a 4-room flat at 619 Woodlands Drive 52, asking S$588,000, which is S$55,000 above similar flats">
 </picture>
 
-## What I built
+## What I Built
 
 Asking prices are easy to find, but it's hard to tell if one is fair. So I made one page that answers that question.
 
-- **One form, one answer.** Type a block and street, or a postal code, and the asking price. The answer is a plain yes or no, with the amount.
-- **The sales behind it.** Every dot on the line is a real sale. Compare with the same block, 500 m or 1 km, and drag the ring to try another price.
-- **What's around it.** Stations, bus stops, schools, campuses, markets, supermarkets, food centres, clinics, hospitals, malls, parks and places of worship, from 500 m to 5 km away.
-- **Room for what records can't show.** Put your own price on the renovation, the view and any repairs.
-- **Every block.** More than 10,500 blocks with flats that HDB sold to owners are in the search. If a block has no recent sale, a yellow note says what was used instead.
-- **Fresh data for free.** The sales update themselves every day and the nearby places every month, and the site costs nothing to run.
+- **One Form, One Answer.** Type a block and street, or a postal code, and the asking price. The answer is a plain yes or no, with the amount.
+- **The Sales Behind It.** Every dot on the line is a real sale. Compare with the same block, 500 m or 1 km, and drag the ring to try another price.
+- **What's Around It.** Stations, bus stops, schools, campuses, markets, supermarkets, food centres, clinics, hospitals, malls, parks and places of worship, from 500 m to 5 km away.
+- **Room For What Records Can't Show.** Put your own price on the renovation, the view and any repairs.
+- **Every Block.** More than 10,500 blocks with flats that HDB sold to owners are in the search. If a block has no recent sale, a yellow note says what was used instead.
+- **Fresh Data for Free.** The sales update themselves every day and the nearby places every month, and the site costs nothing to run.
 
 ![On a phone: The form, the answer for a block with no recent sale, and what's nearby](docs/phone.png)
 
@@ -28,7 +28,7 @@ A short guide opens on the first visit:
 
 It's free, with no accounts, ads or tracking. The comparison runs in the browser, so what you type stays on your device.
 
-## How it works
+## How It Works
 
 1. It finds sales of the same flat type from about the last 12 months. It looks in the same block first, then within 500 m, then within 1 km, and stops once it has at least 5. You can switch between them.
 2. Each sale is adjusted to your flat's size and floor.
@@ -36,7 +36,7 @@ It's free, with no accounts, ads or tracking. The comparison runs in the browser
 
 If a block has no recent sale, the page says so and uses the nearest match. If none of that flat type has been resold in the block since 2017, the size and lease year are estimates, and the page says that too.
 
-## How accurate is it?
+## How Accurate Is It?
 
 I tested it on 13,798 sales from June to November 2026, using only the sales from the 12 months before each one. The typical miss was 3.4%, and 90% were within 10%. An older version widened to the same street and then the whole town, which got 89%. The records don't show renovation, view, facing or condition, so treat it as a guide and not a valuation.
 
@@ -76,7 +76,7 @@ The locations contain information from these datasets, under the same licence:
 
 `tools/places.csv` and `public/nearby.csv` also contain data from © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [Overture Maps Foundation](https://docs.overturemaps.org/attribution/) and Esri Community Maps contributors, so those two files are available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
 
-## Run it yourself
+## Run It Yourself
 
 Plain HTML, CSS and JavaScript, with no build step.
 

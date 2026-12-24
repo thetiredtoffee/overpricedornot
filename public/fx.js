@@ -56,7 +56,7 @@
   function sync() {
     var dark = current() === "dark";
     btn.setAttribute("aria-pressed", String(dark));
-    btn.textContent = dark ? "Lights on" : "Lights off";
+    btn.textContent = dark ? "Lights On" : "Lights Off";
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.content = dark ? "#07080C" : "#FFFFFF";
   }
