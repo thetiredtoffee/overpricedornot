@@ -18,7 +18,7 @@ Asking prices are easy to find, but it's hard to tell if one is fair. So I made 
 - **What's around it.** Stations, bus stops, schools, campuses, markets, supermarkets, food centres, clinics, hospitals, malls, parks and places of worship, from 500 m to 5 km away.
 - **Room for what records can't show.** Put your own price on the renovation, the view and any repairs.
 - **Every block.** More than 10,500 blocks with flats that HDB sold to owners are in the search. If a block has no recent sale, a yellow note says what was used instead.
-- **Fresh data for free.** The sales update themselves every day, and the site costs nothing to run.
+- **Fresh data for free.** The sales update themselves every day and the nearby places every month, and the site costs nothing to run.
 
 ![On a phone: The form, the answer for a block with no recent sale, and what's nearby](docs/phone.png)
 
@@ -42,19 +42,21 @@ I tested it on 13,798 sales from June to November 2026, using only the sales fro
 
 ## Data
 
-`tools/refresh.py` downloads two files from data.gov.sg, checks them and rebuilds what the site needs. It uses only Python's standard library. A GitHub Actions workflow runs it every day. If anything looks wrong, it stops and the last good copy stays up.
+GitHub Actions runs the scripts below: Sales every day, and places on the 1st of each month. If anything looks wrong, a script stops and the last good copy stays up.
+
+`tools/refresh.py` downloads two files from data.gov.sg, checks them and rebuilds what the site needs. It uses only Python's standard library.
 
 - `public/sales.csv`: Sales from about the last 12 months.
 - `public/blocks.csv`: Blocks and flat types with no sale in that time.
 - `public/data.json`: The date the data was last checked.
 
-`tools/nearby.py` runs once a week and does the same for locations.
+`tools/nearby.py` does the same for locations.
 
 - `public/postal.csv`: The postal code and location of each block. HDB's map uses its own street codes, so the script works out each street by matching block numbers.
 - `public/nearby.csv`: The places around the blocks, one per line.
 - `tools/places.csv`: Malls, supermarkets, clinics, hospitals, places of worship, school and campus locations and bus stop names. I checked this list by hand in December 2026.
 
-`tools/places.py` checks that list once a month against government lists and the latest Overture Maps release. It adds a mall, place of worship or hospital only if two sources have it, and removes a place only when none of them do. If too much would change at once, it stops and changes nothing. New polytechnics, universities and Don Don Donki branches still have to be added by hand. It needs `pyarrow`.
+`tools/places.py` checks that list against government lists and the latest Overture Maps release. It adds a mall, place of worship or hospital only if two sources have it, and removes a place only when none of them do. If too much would change at once, it stops and changes nothing. New polytechnics, universities and Don Don Donki branches still have to be added by hand. It needs `pyarrow`.
 
 Contains information from [HDB resale flat prices](https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view) and [HDB property information](https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view), made available under the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence). Not affiliated with or endorsed by HDB.
 

@@ -1,27 +1,54 @@
 name: Update places
 
-# Block locations and nearby places change slowly, so once a week is enough
+# The 1st of each month, at 11:23 AM in Singapore. The 2nd is a spare, for when a run is missed or fails.
 on:
   schedule:
-    - cron: '53 21 * * 6' # Sunday, 5:53 AM in Singapore
+    - cron: '23 3 1,2 * *'
   workflow_dispatch:
+  push: # for the trial run
+    branches: [nearby]
 
 permissions:
+  actions: read
   contents: write
 
 # Shared with the sales update so the two never push at the same time
 concurrency: update-sales
 
 jobs:
-  update:
+  recent:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    outputs:
+      runs: ${{ steps.count.outputs.runs }}
+    steps:
+      - id: count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '3 days ago' +%Y-%m-%d)
+          runs=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/update-places.yml/runs" -f status=success -f event=schedule -f created=">=$since" --jq .total_count)
+          echo "Good runs since $since: $runs"
+          echo "runs=$runs" >> "$GITHUB_OUTPUT"
+
+  update:
+    needs: recent
+    if: github.event_name != 'schedule' || needs.recent.outputs.runs == '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-      - run: python3 tools/nearby.py public
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install pyarrow==27.0.0
+      # A script that finds a problem leaves its files alone, so the other can still run
+      - run: python tools/places.py
+      - run: python tools/nearby.py public
+        if: ${{ !cancelled() }}
       - name: Save if anything changed
+        if: ${{ !cancelled() }}
         run: |
-          git add public/postal.csv public/nearby.csv
+          git add tools/places.csv public/postal.csv public/nearby.csv
           git diff --cached --quiet && exit 0
           git config user.name thetiredtoffee
           git config user.email 97037464+thetiredtoffee@users.noreply.github.com
