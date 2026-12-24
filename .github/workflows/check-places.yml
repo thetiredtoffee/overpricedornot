@@ -5,8 +5,6 @@ on:
   schedule:
     - cron: '23 22 24 * *' # The 25th of each month, 6:23 AM in Singapore, after the new Overture Maps release
   workflow_dispatch:
-  push: # for the trial run
-    branches: [nearby]
 
 permissions:
   contents: write
