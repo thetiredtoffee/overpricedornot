@@ -9,13 +9,13 @@ const mon=m=>MON[+m.slice(5)-1]+' '+m.slice(0,4);
 const uniq=a=>[...new Set(a)], mode=a=>{const c={};let b=a[0];a.forEach(x=>{c[x]=(c[x]||0)+1;if(c[x]>c[b])b=x});return b};
 const byNum=new Intl.Collator('en',{numeric:true}).compare;
 const q=(a,p)=>{const h=p*(a.length-1),l=Math.floor(h);return a[l]+(a[Math.ceil(h)]-a[l])*(h-l)};
-let D=[],E={},P=[],S=[],L={},at={},res=null,all=false,hold=null,reach='';
+let D=[],E={},P=[],S=[],L={},at={},res=null,hold=null,reach='';
 const fill=(id,vals,lab,keep)=>{const e=$(id);e.replaceChildren(...vals.map(v=>new Option(lab(v),v)));if(vals.includes(keep))e.value=keep};
 const val=i=>$(i).value, n=i=>+val(i).replace(/[^\d.]/g,'');
 const words=s=>s.toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(' ').filter(w=>w&&!/^(blk|block|singapore)$/.test(w)).map(w=>w.replace(/^s(?=\d{6}$)/,''));
 // Straight-line metres between two [latitude, longitude] points. Flat-earth maths is close enough across Singapore.
 const metres=(a,b)=>Math.hypot((a[0]-b[0])*110574,(a[1]-b[1])*111290);
-const far=m=>m<995?Math.max(10,Math.round(m/10)*10)+' m':+(m/1000).toFixed(2)+' km';
+const far=m=>m<995?Math.max(10,Math.round(m/10)*10)+'\u00a0m':+(m/1000).toFixed(2)+'\u00a0km';
 // Where the flat is. For a whole street, the middle of its blocks.
 function spot(){
   if(at.block)return L[at.block+'|'+at.street];
@@ -72,7 +72,7 @@ function show(){
   span=null;scene();
   const r=res=check(),ok=!!r.s;
   note(r);choices(r);near();
-  $('chart').style.display=ok?'':'none';$('two').hidden=$('tip').hidden=!ok;
+  $('chart').style.display=ok?'':'none';$('two').hidden=$('step').hidden=!ok;
   if(!ok){
     $('verdict').textContent=r.missing?'Fill in the rest of the flat':'Not enough sales to tell';
     $('why').textContent=r.missing?'The price, size, floor and lease year are all needed.':'Fewer than 5 similar flats sold '+(spot()?'within 1 km':'in this block')+' since '+mon(D.at(-1).month)+'. Any answer would be a guess.';
@@ -117,15 +117,19 @@ function worth(){
   const x=r.mid+plus('reno')+plus('view')-plus('fix'),g=x-r.a.ask,none=!plus('reno')&&!plus('view')&&!plus('fix');
   $('yours').textContent=none?'With nothing added, a typical one goes for about '+k(r.mid)+'.':'It\u2019s worth about '+k(x)+' to you. '+(Math.abs(g)<1000?'That matches the asking price.':g<0?'The asking price is '+k(-g)+' more than that.':'The asking price is '+k(g)+' less than that.');
 }
+// Nearest first when the sales come from around the block, newest first within it
+const SORT={near:(a,b)=>a.away-b.away,new:()=>0,low:(a,b)=>a.storey-b.storey,high:(a,b)=>b.storey-a.storey,less:(a,b)=>a.price-b.price,most:(a,b)=>b.price-a.price};
 function rows(){
-  const s=res.s,m=all?s:s.slice(0,8);
-  $('rows').replaceChildren(...m.map(d=>{const t=document.createElement('tr');
-    [mon(d.month),'Blk '+d.block+(d.away===undefined?'':' '+nice(d.street))+', '+d.sqm+'\u00a0sqm'+(d.away===undefined?'':d.away?', '+far(d.away).replace(' ','\u00a0')+' away':', same block'),d.storey+' to '+(d.storey+2),money(d.price)].forEach((x,i)=>{const c=t.insertCell();c.textContent=x;if(i===3)c.className='n'});return t}));
-  $('more').hidden=s.length<=8;$('more').textContent=all?'Show fewer':'Show all '+s.length+' sales';
+  const wide=res.s[0].away!==undefined,o=$('sort');
+  o.querySelector('[value=near]').hidden=!wide;
+  if(!o.value||!wide&&o.value==='near')o.value=wide?'near':'new';
+  $('rows').replaceChildren(...[...res.s].sort(SORT[o.value]).map(d=>el('li',el('div','Blk '+d.block+' '+nice(d.street),
+    el('small',(wide?d.away?far(d.away)+' away, floor ':'Same block, floor ':'Floor ')+d.storey+' to '+(d.storey+2)+', '+d.sqm+'\u00a0sqm, '+mon(d.month).replace(' ','\u00a0'))),el('span',money(d.price)))));
+  $('rows').scrollTop=0;ten($('rows'));
 }
 // Each sale is a dot on the price line. The ring is the asking price and can be dragged.
-const HINT='Each dot is one sale. Point at a dot to see it, or drag the ring to try another price.';
-let pts=[],scale=null,span=null;
+const HINT=matchMedia('(pointer:coarse)').matches?'Each dot is one sale. Slide a finger across the dots or use the arrows to see each one. Drag the ring to try another price.':'Each dot is one sale. Point at a dot or use the arrows to see it, or drag the ring to try another price.';
+let pts=[],base=0,chosen=-1,sweep=false,scale=null,span=null;
 function draw(){
   if(!res?.s)return;
   const w=$('chart').clientWidth;if(!w)return;
@@ -135,8 +139,8 @@ function draw(){
   const x=z=>(z-lo)/(hi-lo)*w;
   let R=v.length>150?3.5:v.length>60?5:8,top;
   do{const c={};top=0;v.forEach(z=>{const i=Math.round(x(z)/(2*R+1));c[i]=(c[i]||0)+1;top=Math.max(top,c[i])});if(top*(2*R+1)<=150)break;R-=.5}while(R>1.5);
-  const y=58+Math.max(top*(2*R+1),34)+20,n={};
-  pts=r.s.map(d=>{const c=Math.round(x(d.adj)/(2*R+1));n[c]=(n[c]||0)+1;return{d,x:c*(2*R+1),y:y-15-(n[c]-.5)*(2*R+1)}});
+  const y=58+Math.max(top*(2*R+1),34)+20,n={};base=y;
+  pts=r.s.map(d=>{const c=Math.round(x(d.adj)/(2*R+1));n[c]=(n[c]||0)+1;return{d,x:c*(2*R+1),y:y-15-(n[c]-.5)*(2*R+1)}}).sort((a,b)=>a.d.adj-b.d.adj);
   const a=x(r.lo),b=x(r.hi),wide=b-a>190,mid=Math.min(Math.max((a+b)/2,96),w-96);
   $('chart').setAttribute('viewBox',`0 0 ${w} ${b-a>380?y+44:y+66}`);$('chart').setAttribute('height',b-a>380?y+44:y+66);
   $('chart').innerHTML=pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="${R}" fill="var(${p.d.adj>=r.lo&&p.d.adj<=r.hi?'--teal':'--dot'})"/>`).join('')+
@@ -147,7 +151,7 @@ function draw(){
   <g class="knob" tabindex="0" role="slider" aria-label="Asking price" aria-valuemin="${Math.round(lo)}" aria-valuemax="${Math.round(hi)}">
   <circle cx="0" cy="${y}" r="34" fill="transparent"/><path d="M0 36V${y-14}" stroke="var(--ink)" stroke-width="2.5"/><circle class="ring" cx="0" cy="${y}" r="13" fill="var(--paper)" stroke="var(--ink)" stroke-width="6"/>
   <g class="tag"><rect y="4" height="34" rx="5" fill="var(--ink)"/><text class="big" y="28" text-anchor="middle"></text></g></g>`;
-  slide(x(r.a.ask));
+  spotlight(-1);slide(x(r.a.ask));
 }
 // Moves the ring without redrawing anything else
 function slide(X){
@@ -166,25 +170,40 @@ function step(){
   slide(X);
 }
 chart.addEventListener('pointerdown',e=>{
-  if(hold||!e.target.closest('.knob'))return;
+  if(hold)return;
+  const box=chart.getBoundingClientRect(),tag=e.target.closest('.tag'),low=e.clientY-box.top>base-14;
+  if(!e.target.closest('.knob')||!tag&&!low){
+    if(e.pointerType!=='mouse'){sweep=true;chart.setPointerCapture(e.pointerId);find(e,1/0)}
+    return;
+  }
   e.preventDefault();chart.setPointerCapture(e.pointerId);
   const left=chart.getBoundingClientRect().left;
   hold={id:e.pointerId,x:e.clientX,left,off:e.clientX-left-at$(res.a.ask),frame:0};
 });
 // Without this, phones treat the drag as a scroll and drop the ring
-chart.addEventListener('touchstart',e=>{if(e.target.closest('.knob'))e.preventDefault()},{passive:false});
+chart.addEventListener('touchstart',e=>{if(hold)e.preventDefault()},{passive:false});
 chart.addEventListener('pointermove',e=>{
   if(hold){if(e.pointerId===hold.id){hold.x=e.clientX;hold.frame||=requestAnimationFrame(step)}return}
-  const r=chart.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;
-  const p=pts.reduce((b,p)=>{const d=Math.hypot(p.x-X,p.y-Y);return d<b[0]?[d,p]:b},[16])[1],h=$('hit');if(!h)return;
-  h.setAttribute('visibility',p?'visible':'hidden');
-  if(p){h.setAttribute('cx',p.x);h.setAttribute('cy',p.y);const d=p.d;$('tip').textContent='Block '+d.block+' '+nice(d.street)+', floor '+d.storey+' to '+(d.storey+2)+', '+d.sqm+' sqm'+(d.away?', '+far(d.away)+' away':'')+', sold for '+money(d.price)+' in '+mon(d.month)+'.'}
-  else $('tip').textContent=HINT;
+  if(sweep||e.pointerType==='mouse')find(e,sweep?1/0:24);
 });
+// The dot nearest to the pointer, if there is one within reach. A finger covers the dots, so it doesn't have to be exact.
+function find(e,within){
+  const r=chart.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;
+  let best=-1;pts.forEach((p,i)=>{const d=Math.hypot(p.x-X,p.y-Y);if(d<within){within=d;best=i}});
+  spotlight(best);
+}
+function spotlight(i){
+  chosen=i;const p=pts[i],h=$('hit');h.setAttribute('visibility',p?'visible':'hidden');
+  if(!p){$('tip').textContent=HINT;return}
+  h.setAttribute('cx',p.x);h.setAttribute('cy',p.y);const d=p.d;
+  $('tip').replaceChildren(el('b',money(d.price)),' in '+mon(d.month)+'. Block '+d.block+' '+nice(d.street)+', floor '+d.storey+' to '+(d.storey+2)+', '+d.sqm+' sqm'+(d.away?', '+far(d.away)+' away':'')+'.');
+}
+const move=by=>spotlight(chosen<0?(by>0?0:pts.length-1):(chosen+by+pts.length)%pts.length);
+$('prev').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));
 const settle=()=>{const X=at$(res.a.ask);if(X<scale.w*.04||X>scale.w*.96){span=null;draw()}else slide(X)};
-const drop=e=>{if(!hold||e.pointerId!==hold.id)return;cancelAnimationFrame(hold.frame);step();hold=null;settle()};
+const drop=e=>{sweep=false;if(!hold||e.pointerId!==hold.id)return;cancelAnimationFrame(hold.frame);step();hold=null;settle()};
 chart.addEventListener('pointerup',drop);chart.addEventListener('pointercancel',drop);
-chart.addEventListener('pointerleave',()=>{if(!hold){$('hit')?.setAttribute('visibility','hidden');$('tip').textContent=HINT}});
+chart.addEventListener('pointerleave',e=>{if(!hold&&e.pointerType==='mouse'&&pts.length)spotlight(-1)});
 chart.addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];if(!s||!res?.s)return;e.preventDefault();setAsk(Math.max(1000,res.a.ask+s*1000));settle();chart.querySelector('.knob').focus()});
 
 // The block in the picture: As tall as its highest recent sale, with the buyer's floor lit up.
@@ -208,7 +227,8 @@ function scene(){
 }
 
 // What is around the block. Each place has one or more points (station exits, school and park edges) and the nearest one counts.
-const KINDS=[['station','MRT and LRT'],['bus','Bus stops'],['primary','Primary schools'],['secondary','Secondary schools and JCs'],['market','Markets'],['food','Food centres'],['mall','Malls'],['park','Parks'],['mosque','Mosques'],['church','Churches'],['temple','Temples'],['other','Other places of worship']];
+const KINDS=[['station','MRT and LRT'],['bus','Bus Stops'],['primary','Primary Schools'],['secondary','Secondary Schools and JCs'],['food','Food Centres and Markets'],['health','Clinics and Hospitals'],['mall','Malls'],['park','Parks'],['worship','Places of Worship']];
+const GROUP={clinic:'health',polyclinic:'health',hospital:'health',mosque:'worship',church:'worship',temple:'worship',gurdwara:'worship',synagogue:'worship'};
 let N=null,seen='';
 function near(){
   const here=spot();$('near').hidden=!here;if(!here||!N)return;
@@ -216,23 +236,33 @@ function near(){
   seen=key;
   $('from').textContent='Straight-line distances from '+(at.block?'Block '+place(at):'the middle of '+nice(at.street))+'. The walk is usually longer.';
   const l=N.map(p=>({...p,m:Math.min(...p.at.map(x=>metres(here,x)))})).sort((a,b)=>a.m-b.m);
-  $('places').replaceChildren(...KINDS.map(([kind,title])=>{
-    const g=l.filter(p=>p.kind===kind),s=document.createElement('section');group(s,title,g.filter(p=>p.m<max+5),g[0],max,3);return s}));
+  $('places').replaceChildren(...KINDS.map(([kind,title])=>group(kind,title,l.filter(p=>p.group===kind),max)));
+  document.querySelectorAll('#places ul').forEach(ten);
 }
-function group(s,title,l,first,max,size){
-  const h=document.createElement('h3'),c=document.createElement('span');c.textContent=l.length;h.append(title,' ',c);
-  if(!l.length){const p=document.createElement('p');p.textContent='None within '+far(max)+'. The nearest is '+first.name+', '+far(first.m)+'.';s.replaceChildren(h,p);return}
-  const u=document.createElement('ul');
-  u.append(...l.slice(0,size).map(p=>{const i=document.createElement('li'),d=document.createElement('span');d.textContent=far(p.m);i.append(p.name,d);return i}));
-  s.replaceChildren(h,u);
-  if(l.length>3){
-    const b=document.createElement('button'),left=l.length-size;b.type='button';b.textContent=left>0?'Show '+Math.min(left,20)+' more':'Show fewer';
-    b.setAttribute('aria-label',b.textContent+', '+title);
-    b.addEventListener('click',()=>{group(s,title,l,first,max,left>0?size+20:3);s.querySelector('button').focus()});s.append(b);
-  }
+const el=(tag,...c)=>{const e=document.createElement(tag);e.append(...c);return e};
+function group(kind,title,l,max){
+  const s=document.createElement('section'),near=l.filter(p=>p.m<max+5);
+  s.append(el('h3',title+' ',el('span',near.length)));
+  if(kind==='health')s.append(el('p',...['polyclinic','hospital'].flatMap(k=>{const p=l.find(p=>p.kind===k);return['The nearest '+k+' is ',el('b',p.name+', '+far(p.m)),'. ']})));
+  if(!near.length){if(kind!=='health')s.append(el('p','None within '+far(max)+'. The nearest is '+l[0].name+', '+far(l[0].m)+'.'));return s}
+  const u=el('ul',...near.map(p=>{
+    // Some places of worship have names that don't say what they are
+    const what=p.group==='worship'&&!(p.kind==='mosque'?/masjid|mosque/i:new RegExp(p.kind,'i')).test(p.name)?[el('small',' '+p.kind[0].toUpperCase()+p.kind.slice(1))]:[];
+    return el('li',el('div',p.name,...what),el('span',far(p.m)))}));
+  u.setAttribute('aria-label',title);s.append(u);
+  return s;
+}
+// Lists show 10 at a time and scroll for the rest
+function ten(box){
+  const l=box.children,more=l.length>10;
+  box.classList.toggle('long',more);box.style.maxHeight='';
+  if(more){box.tabIndex=0;box.style.maxHeight=l[10].getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop+'px'}else box.removeAttribute('tabindex');
+  let h=box.nextElementSibling;
+  if(!h?.classList.contains('hint')){h=el('p');h.className='hint';box.after(h)}
+  h.hidden=!more;h.textContent='Scroll the list to see '+(l.length-10)+' more';
 }
 $('within').addEventListener('change',near);
-$('reach').addEventListener('change',e=>{reach=e.target.value;all=false;show()});
+$('reach').addEventListener('change',e=>{reach=e.target.value;$('sort').value='';show()});
 
 // Type a block, street or postal code, pick a match.
 let hits=[],on=0;
@@ -256,7 +286,7 @@ function look(){
 const open=v=>{$('opts').hidden=!v;$('where').setAttribute('aria-expanded',v);if(!v)$('where').removeAttribute('aria-activedescendant')};
 const mark=()=>{hits.forEach((_,i)=>$('o'+i).setAttribute('aria-selected',i===on));if(hits.length)$('where').setAttribute('aria-activedescendant','o'+on)};
 function pick(p){at={town:p.town,street:p.street,block:p.block};$('where').value=place(p);open(false);details();fresh()}
-const fresh=()=>{all=false;reach='';X.forEach(x=>$(x).value='');show()};
+const fresh=()=>{reach='';$('sort').value='';X.forEach(x=>$(x).value='');show()};
 $('where').addEventListener('input',look);
 $('where').addEventListener('focus',e=>e.target.select());
 $('where').addEventListener('blur',()=>{
@@ -277,10 +307,11 @@ F.forEach(i=>$(i).addEventListener($(i).tagName==='SELECT'?'change':'input',()=>
   if(i==='type'){details(true);fresh()}else show();
 }));
 $('f').addEventListener('submit',e=>{e.preventDefault();show();$('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-$('more').addEventListener('click',()=>{all=!all;rows()});
+$('sort').addEventListener('change',rows);
 const X=['reno','view','fix'];
 X.forEach(i=>$(i).addEventListener('input',()=>{const v=plus(i);$(i).value=v?v.toLocaleString('en-SG'):'';worth()}));
-const ro=new ResizeObserver(()=>{if(!hold&&$('chart').clientWidth!==scale?.w)draw()});ro.observe($('out'));$('tip').textContent=HINT;
+const ro=new ResizeObserver(()=>{if(!hold&&$('chart').clientWidth!==scale?.w)draw()});ro.observe($('out'));
+new ResizeObserver(()=>document.querySelectorAll('#places ul,#rows').forEach(ten)).observe($('places'));$('tip').textContent=HINT;
 const set=o=>{at={town:o.town,street:o.street,block:o.block};$('where').value=place(at);details();if(o.type){$('type').value=o.type;details(true)}['ask','sqm','floor','lease',...X].forEach(i=>{if(o[i])$(i).value=o[i]});comma();show()};
 // Examples: A real flat from the records each time, with a made-up asking price around what it usually sells for.
 const EG=[['WOODLANDS DR 52','619','4 ROOM'],['ANG MO KIO AVE 4','631','3 ROOM'],['PUNGGOL WALK','308C','5 ROOM'],['DAWSON RD','88','4 ROOM'],['PASIR RIS ST 12','101','EXECUTIVE']];
@@ -290,7 +321,7 @@ function example(){
   const sold=e=>D.filter(d=>d.street===e[0]&&d.block===e[1]&&d.type===e[2]);
   const e=any(EG.filter(e=>!past.includes(e)&&sold(e).length));if(!e)return;
   past=[...past,e].slice(-2);
-  const f=any(sold(e));all=false;reach='';X.forEach(x=>$(x).value='');
+  const f=any(sold(e));reach='';$('sort').value='';X.forEach(x=>$(x).value='');
   const o={town:f.town,street:f.street,block:f.block,type:f.type,sqm:f.sqm,lease:f.lease,floor:f.storey+1};
   set({...o,ask:'1'});
   if(res.mid)set({...o,ask:String(Math.round(res.mid*(.92+Math.random()*.24)/1000)*1000)});
@@ -312,7 +343,7 @@ Promise.all(['sales.csv','blocks.csv','data.json','postal.csv'].map(load)).then(
   const o1=(a,b)=>byNum(a.street+' '+a.block,b.street+' '+b.block);P.sort(o1);S.sort(o1);
   past=[EG[0]];set({ask:'588000',town:'WOODLANDS',street:'WOODLANDS DR 52',block:'619',type:'4 ROOM',floor:8});
   load('nearby.csv').then(t=>{
-    N=t.trim().split('\n').slice(1).map(l=>{const[kind,p,...name]=l.split(',');return{kind:/gurdwara|synagogue/.test(kind)?'other':kind,name:name.join(','),at:p.split(';').map(x=>x.split(' ').map(Number))}});near();
+    N=t.trim().split('\n').slice(1).map(l=>{const[kind,p,...name]=l.split(',');return{kind,group:GROUP[kind]||kind,name:name.join(','),at:p.split(';').map(x=>x.split(' ').map(Number))}});near();
   }).catch(()=>{$('from').textContent='The places nearby didn\u2019t load. Reload the page to try again.'});
 }).catch(()=>{$('verdict').textContent='The sales didn\u2019t load';$('why').textContent='Reload the page to try again.'});
 }

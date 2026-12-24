@@ -2,8 +2,8 @@
 
 Usage: python3 tools/nearby.py <site folder> [--from <folder with the downloads>]
 
-Run refresh.py first, because this checks every block that it lists. Malls, places of worship, school outlines
-and bus stop names come from tools/places.csv, which was checked by hand. The rest is downloaded each time.
+Run refresh.py first, because this checks every block that it lists. Malls, places of worship, clinics,
+hospitals, school outlines and bus stop names come from tools/places.csv, which was checked by hand. The rest is downloaded each time.
 """
 import csv, json, math, re, sys
 from collections import defaultdict
@@ -14,7 +14,7 @@ from refresh import SGT, download, need, read
 
 SETS = {'hdb.geojson': 'd_16b157c52ed637edd6ba1232e026258d', 'mrt.geojson': 'd_b39d3a0871985372d7e1637193335da5',
         'bus.geojson': 'd_3f172c6feb3f4f92a2f47d93eed2908a', 'hawker.geojson': 'd_4a086da0a5553be1d89383cd90d07ecd',
-        'markets.csv': 'd_68a42f09f350881996d83f9cd73ab02f', 'schools.csv': 'd_688b934f82c1059ed0a6993d2a829089',
+        'schools.csv': 'd_688b934f82c1059ed0a6993d2a829089',
         'natpoly.geojson': 'd_29f066d67df3eae91df8a42f443863c8'}
 SHORT = {'BT': 'BUKIT', 'UPP': 'UPPER', 'TG': 'TANJONG', 'KG': 'KAMPONG', 'NTH': 'NORTH', 'STH': 'SOUTH', 'ST.': 'ST', "C'WEALTH": 'COMMONWEALTH'}
 # LTA lists its newest stations by number. Marina South is in the file but has not opened.
@@ -22,8 +22,6 @@ STATIONS = {'CC9': 'Paya Lebar MRT', 'CC30': 'Keppel MRT', 'CC31': 'Cantonment M
             'DT18': 'Telok Ayer MRT', 'DT36': 'Xilin MRT', 'DT37 / TE31': 'Sungei Bedok MRT', 'NE18': 'Punggol Coast MRT', 'TE30': 'Bedok South MRT'}
 CLOSED = {'MARINA SOUTH MRT STATION'}
 OPENS = {'DT36': '2026-12-26', 'DT37 / TE31': '2026-12-26', 'TE30': '2026-12-26'}
-# The market list and the hawker centre map give different postal codes for these
-SAME = {'430013': '430014', '560160': '560162', '500002': '500003', '730020': '730021', '641221': '642221', '320091': '320092', '760104': '760105'}
 # Names in the park layer that are not the name of a park, or that can't be visited as one
 NOT_PARKS = re.compile(r"^(N'HOOD |NEIGHBOURHOOD )?PARK$|^(OPEN SPACE|PROMENADE|CIRCLE GREEN|CONNAUGHT DRIVE|EMPRESS PLACE|OLD UPPER ALJUNIED ROAD|"
                        r"BETING BRONOK|DRAGONFLY ISLAND|NIBONG ISLAND|LEARNING FOREST|OCBC ARBORETUM|GALLOP VALLEY|THE CANYON|NATIVE PLANT CENTRE|"
@@ -151,20 +149,13 @@ def nearby(raw, today):
         if level != 'PRIMARY':
             rows.append(('secondary', site['points'], site['name']))
 
-    stalls = {r['location_of_centre'][-7:-1]: int(r['no_of_mkt_produce_stalls']) for r in raw['markets.csv']}
     for f in raw['hawker.geojson']:
         p = f['properties']
         # Bukit Timah Market is being rebuilt, and its interim centre is in the list too
         if not p['STATUS'].startswith(('Existing', 'Interim')) or p['NAME'] == 'Bukit Timah Market':
             continue
         inside = re.search(r'Blk.*\((.+)\)$', p['NAME'])
-        name = inside[1] if inside else p['NAME']
-        at, code = [f['geometry']['coordinates'][1::-1]], p['ADDRESSPOSTALCODE']
-        count = stalls.get(SAME.get(code, code))
-        if count and count > 5 or count is None and 'Market' in name and 'Market Street' not in name:
-            rows.append(('market', at, name))
-        if p['NUMBER_OF_COOKED_FOOD_STALLS']:
-            rows.append(('food', at, name))
+        rows.append(('food', [f['geometry']['coordinates'][1::-1]], inside[1] if inside else p['NAME']))
 
     parks = defaultdict(list)
     for f in raw['natpoly.geojson']:
