@@ -86,4 +86,8 @@ python3 -m http.server -d public
 
 Then open http://localhost:8000.
 
+## Licence
+
+The code is under the [MIT licence](LICENSE). The data isn't mine, so it stays under the licences listed in [Data](#data).
+
 Made by [thetiredtoffee](https://thetiredtoffee.com).
