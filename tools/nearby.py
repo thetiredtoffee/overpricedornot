@@ -3,8 +3,8 @@
 Usage: python3 tools/nearby.py <site folder> [--from <folder with the downloads>]
 
 Run refresh.py first, because this checks every block that it lists. Malls, supermarkets, places of worship,
-clinics, hospitals, polytechnics, ITE, universities, school outlines and bus stop names come from tools/places.csv, which was
-checked by hand. The rest is downloaded each time.
+clinics, hospitals, polytechnics, ITE, universities, school outlines and bus stop names come from tools/places.csv, which
+places.py keeps up to date. The rest is downloaded each time.
 """
 import csv, json, math, re, sys
 from collections import defaultdict
@@ -171,7 +171,7 @@ def nearby(raw, today):
             name = re.sub(old, new, name)
         parks[title(name)] += [q for ring in rings(f['geometry']) for q in outline(ring)]
     rows += [('park', p, n) for n, p in parks.items()]
-    return rows + [(r['kind'], r['points'], r['name']) for r in checked if r['kind'] not in ('bus', 'school')]
+    return rows + [(r['kind'], r['points'], r['name']) for r in checked if r['kind'] not in ('bus', 'school', 'skip')]
 
 
 def main():

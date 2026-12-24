@@ -5253,6 +5253,7 @@ church,1.36468 103.88580,Church of Christ
 church,1.36198 103.85242,Church of Christ the King
 church,1.31226 103.89381,Church of Our Lady Queen of Peace
 church,1.43726 103.83794,Church of Our Lady Star of the Sea
+church,1.29893 103.80314,Church of Our Saviour
 church,1.32164 103.84264,Church of Saint Alphonsus
 church,1.42960 103.77971,Church of Saint Anthony
 church,1.36785 103.76740,Church of Saint Joseph
@@ -5294,6 +5295,7 @@ church,1.28001 103.84423,Fairfield Methodist Church
 church,1.32395 103.85233,Faith Assembly of God
 church,1.30208 103.90739,Faith Community Baptist Church
 church,1.30256 103.79732,Faith Methodist Church and Queenstown Chinese Methodist Church
+church,1.38158 103.83342,First Evangelical Reformed Church
 church,1.32170 103.74628,Galilee Bible-Presbyterian Church
 church,1.31556 103.88210,Geylang Chinese Methodist Church
 church,1.36201 103.88760,Glad Tidings Church
@@ -5676,6 +5678,7 @@ clinic,1.32728 103.92480,Evangel Medical Clinic
 clinic,1.37758 103.74450,Evercare Medical Clinic
 clinic,1.37780 103.73902,Evercare Medical Clinic
 clinic,1.35594 103.74113,Everhealth Family Clinic & Surgery
+clinic,1.34894 103.69747,Everhealth Medical & Everhealth Family Clinic
 clinic,1.37782 103.89128,Everhealth Medical Centre
 clinic,1.27704 103.83927,Everton Clinic
 clinic,1.31560 103.85083,Everwell Clinic & Surgery
@@ -5698,6 +5701,8 @@ clinic,1.36322 103.74661,Family Care Clinic
 clinic,1.37858 103.83676,Family Care Clinic & Surgery
 clinic,1.33773 103.72018,Family Doctors at 365
 clinic,1.32606 103.84294,Family Health Clinic & Surgery
+clinic,1.36683 103.84003,Family Health Medical Centre
+clinic,1.37373 103.89116,Family Healthcare Clinic & Surgery
 clinic,1.30462 103.76382,Family Life Clinic
 clinic,1.37235 103.84790,Family Medicare Clinic & Surgery
 clinic,1.30591 103.91389,Family Medicine Clinic
@@ -6770,12 +6775,14 @@ mall,1.32484 103.92924,Bedok Mall
 mall,1.31884 103.86265,Bendemeer Shopping Mall
 mall,1.35813 103.84462,Bishan North Shopping Mall
 mall,1.34633 103.71248,Boon Lay Shopping Centre
+mall,1.37194 103.84597,Broadway Plaza
 mall,1.38430 103.88162,Buangkok Square
 mall,1.29827 103.85564,Bugis Cube
 mall,1.29890 103.85517,Bugis Junction
 mall,1.29967 103.85417,Bugis+
 mall,1.38001 103.76431,Bukit Panjang Plaza
 mall,1.33868 103.77859,Bukit Timah Plaza
+mall,1.34326 103.77606,Bukit Timah Shopping Centre
 mall,1.30228 103.85253,Burlington Square
 mall,1.44318 103.83052,Canberra Plaza
 mall,1.29150 103.84467,CanningHill Square
@@ -6791,6 +6798,7 @@ mall,1.29220 103.85454,CityLink Mall
 mall,1.28863 103.84658,Clarke Quay Central
 mall,1.30745 103.82808,Claymore Connect
 mall,1.39203 103.89508,Compass One
+mall,1.28895 103.83423,Concorde Shopping Centre
 mall,1.32384 103.81000,Coronation Shopping Plaza
 mall,1.32303 103.81116,Crown Centre
 mall,1.30204 103.84073,Cuppage Plaza
@@ -6798,6 +6806,7 @@ mall,1.36601 103.77502,Dairy Farm Mall
 mall,1.29266 103.81059,Dawson Place
 mall,1.28116 103.81033,Depot Heights Shopping Centre
 mall,1.37287 103.84765,Djitsun Mall
+mall,1.32613 103.92955,Djitsun Mall Bedok
 mall,1.37734 103.95459,Downtown East
 mall,1.27690 103.84837,Downtown Gallery
 mall,1.29987 103.85785,Duo Galleria
@@ -6805,8 +6814,10 @@ mall,1.33187 103.94692,East Village
 mall,1.34254 103.95354,Eastpoint Mall
 mall,1.37858 103.94201,Elias Mall
 mall,1.28931 103.85737,Esplanade Mall
+mall,1.32610 103.67836,FairPrice Hub
 mall,1.38382 103.77086,Fajar Shopping Centre
 mall,1.30714 103.83392,Far East Plaza
+mall,1.30526 103.83024,Far East Shopping Centre
 mall,1.30625 103.82904,Forum The Shopping Mall
 mall,1.30157 103.85450,Fu Lu Shou Complex
 mall,1.29139 103.84999,Funan
@@ -6872,6 +6883,7 @@ mall,1.40284 103.91322,Oasis Terraces
 mall,1.31116 103.79409,One Holland Village
 mall,1.30064 103.83980,Orchard Central
 mall,1.30070 103.83931,Orchard Gateway
+mall,1.30150 103.83789,Orchard Shopping Centre
 mall,1.35304 103.94030,Our Tampines Hub
 mall,1.30642 103.83237,Pacific Plaza
 mall,1.30672 103.82966,Palais Renaissance
@@ -6904,6 +6916,7 @@ mall,1.45381 103.81968,Sembawang Mart
 mall,1.44153 103.82514,Sembawang Shopping Centre
 mall,1.38320 103.89225,Sengkang Grand Mall
 mall,1.32252 103.81369,Serene Centre
+mall,1.30627 103.83169,Shaw Centre
 mall,1.32496 103.85126,Shaw Plaza
 mall,1.31260 103.92317,Siglap Centre
 mall,1.30303 103.85303,Sim Lim Square
@@ -8320,6 +8333,7 @@ supermarket,1.37875 103.94200,U Stars (Elias Mall)
 synagogue,1.29725 103.84262,Chesed-El Synagogue
 synagogue,1.29823 103.85069,Maghain Aboth Synagogue
 temple,1.31164 103.76056,Ang Chee Sia Ong Temple
+temple,1.38882 103.90813,Arulmigu Velmurugan Gnanamuneeswarar Temple
 temple,1.30985 103.85515,Arya Samaj Temple
 temple,1.43062 103.79886,BW Monastery
 temple,1.27329 103.81187,Ban Siew San Kuan Imm Tong

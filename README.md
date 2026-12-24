@@ -52,7 +52,9 @@ I tested it on 13,798 sales from June to November 2026, using only the sales fro
 
 - `public/postal.csv`: The postal code and location of each block. HDB's map uses its own street codes, so the script works out each street by matching block numbers.
 - `public/nearby.csv`: The places around the blocks, one per line.
-- `tools/places.csv`: The part I checked by hand in December 2026: Malls, supermarkets, clinics, hospitals, places of worship, school and campus locations and bus stop names.
+- `tools/places.csv`: Malls, supermarkets, clinics, hospitals, places of worship, school and campus locations and bus stop names. I checked this list by hand in December 2026.
+
+`tools/places.py` checks that list once a month against government lists and the latest Overture Maps release. It adds a mall, place of worship or hospital only if two sources have it, and removes a place only when none of them do. If too much would change at once, it stops and changes nothing. New polytechnics, universities and Don Don Donki branches still have to be added by hand. It needs `pyarrow`.
 
 Contains information from [HDB resale flat prices](https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view) and [HDB property information](https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view), made available under the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence). Not affiliated with or endorsed by HDB.
 
