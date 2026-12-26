@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Overpriced or Not: HDB Resale Price Checker</title>
-  <meta name="description" content="Is this HDB resale flat overpriced? Enter the asking price and see what similar flats nearby really sold for." />
+  <title>HDB Resale Price Checker: Is This Flat Overpriced? · Overpriced or Not</title>
+  <meta name="description" content="Free HDB resale price checker for Singapore. Enter a block or postal code and the asking price to see if the flat is overpriced, against recent resale prices in the same block and nearby." />
   <link rel="canonical" href="https://overpricedornot.thetiredtoffee.com/" />
   <meta name="author" content="Mohamed Hambali" />
-  <meta property="og:title" content="Overpriced or Not: HDB Resale Price Checker" />
-  <meta property="og:description" content="Is this HDB resale flat overpriced? Enter the asking price and see what similar flats nearby really sold for." />
+  <meta property="og:title" content="HDB Resale Price Checker: Is This Flat Overpriced? · Overpriced or Not" />
+  <meta property="og:description" content="Free HDB resale price checker for Singapore. Enter a block or postal code and the asking price to see if the flat is overpriced, against recent resale prices in the same block and nearby." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://overpricedornot.thetiredtoffee.com/" />
   <meta property="og:site_name" content="Overpriced or Not" />
@@ -25,6 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@100..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <script src="/theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://overpricedornot.thetiredtoffee.com/#site", "name": "Overpriced or Not", "alternateName": ["Overpriced Or Not", "HDB Overpriced Or Not"], "url": "https://overpricedornot.thetiredtoffee.com/", "inLanguage": "en-SG"}, {"@type": "WebApplication", "name": "Overpriced or Not", "url": "https://overpricedornot.thetiredtoffee.com/", "description": "Free HDB resale price checker for Singapore. Enter a block or postal code and the asking price to see if the flat is overpriced, against recent resale prices in the same block and nearby.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SGD"}, "areaServed": {"@type": "Country", "name": "Singapore"}, "creator": {"@type": "Person", "@id": "https://thetiredtoffee.com/#me", "name": "Mohamed Hambali", "url": "https://thetiredtoffee.com/"}}]}</script>
 </head>
 <body>
   <header class="top">
@@ -42,7 +43,7 @@
       </div>
       <div class="card">
         <div class="find">
-          <label for="where">Block And Street, or Postal Code</label>
+          <label for="where">Block And Street, Or Postal Code</label>
           <input id="where" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" placeholder="Try 619 Woodlands" spellcheck="false" />
           <div id="opts" role="listbox" aria-label="Matching blocks" hidden></div>
         </div>
@@ -54,7 +55,7 @@
           <div><label for="lease">Lease Started</label><input id="lease" inputmode="numeric" maxlength="4" /></div>
         </div>
         <button class="go">Check The Price</button>
-        <button class="eg" id="eg" type="button">Give Me an Example</button>
+        <button class="eg" id="eg" type="button">Give Me An Example</button>
       </div>
     </form>
 
@@ -104,13 +105,25 @@
       <p class="fine">Food centres and markets are the ones in NEA’s list, and supermarkets are the main chains. Clinics are mostly GPs. The nearest hospital named above the list is a general or private one, because community hospitals only take patients referred by a doctor and the Institute of Mental Health is for mental health care. Some places may be missing or have moved, so call a clinic before you go. For Primary 1 registration, use the school distance on <a href="https://www.onemap.gov.sg/">OneMap</a>.</p>
     </section>
 
+    <section class="faq" aria-labelledby="faq">
+      <h2 id="faq">Common Questions</h2>
+      <h3>How Do I Check HDB Resale Prices For A Block?</h3>
+      <p>Type the block and street, or the 6-digit postal code, into the box at the top. The page lists what flats there sold for over the last 12 months, from every resale registered with HDB. For a whole town, see <a href="/towns/">HDB resale prices by town</a>.</p>
+      <h3>How Do I Know If An HDB Flat Is Overpriced?</h3>
+      <p>Enter the asking price, flat type, floor, size and lease start. The flat is compared with similar flats sold in the same block, or within 500 m or 1 km when the block has too few sales. If the asking price is higher than 9 in 10 of those sales and more than 5% above the middle price, it’s marked as above what others paid.</p>
+      <h3>Is This The Same As An HDB Valuation?</h3>
+      <p>No. It’s a quick check before you make an offer. Your CPF savings and HDB loan only count up to the value HDB gives the flat, and anything above that is paid in cash.</p>
+      <h3>Is It Free?</h3>
+      <p>Yes. There’s no sign-up, and nothing you type is sent anywhere. The checking happens in your browser.</p>
+    </section>
+
     <p class="fine src"><b>Data Last Updated:</b> <span id="checked"></span></p>
     <p class="fine src">Example asking prices are made up. The flats and sales are real. This is a guide, not a valuation. Contains information from <a href="https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view">HDB resale flat prices</a> and <a href="https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view">HDB property information</a>, accessed on the date above from data.gov.sg under the <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence version 1.0</a>. Not endorsed by HDB. Locations and nearby places also come from HDB, HSA, LTA, MOE, MOH, NEA and SLA data on data.gov.sg, and from © OpenStreetMap contributors, Overture Maps Foundation and Esri Community Maps.</p>
     <p class="fine src"><a href="/about/#sources">All Sources</a></p>
     <p class="fine src small"><b>Disclaimer:</b> This is a personal project. It isn’t affiliated with, sponsored by or endorsed by any organisation, and the views here are my own. It’s for general information only and isn’t financial, property or professional advice. <a href="/about/#disclaimer">Full Disclaimer</a></p>
   </main>
   <footer class="foot"><div>
-    <nav aria-label="Footer"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:contact@thetiredtoffee.com">Contact</a></nav>
+    <nav aria-label="Footer"><a href="/towns/">Towns</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:contact@thetiredtoffee.com">Contact</a></nav>
     <span class="copy"><span class="me">© 2026 Mohamed Hambali</span><span class="mb"><span class="sep" aria-hidden="true">·</span><a class="by" href="https://thetiredtoffee.com/">Made By <b>thetiredtoffee</b></a></span></span>
   </div></footer>
   <dialog id="guide" aria-labelledby="gh">
