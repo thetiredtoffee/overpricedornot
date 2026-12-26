@@ -192,3 +192,16 @@ dialog .go{width:100%;height:54px}
 @media(max-width:430px){.top{gap:8px}.name{font-size:1.05rem;white-space:nowrap}.nav{flex:none;gap:12px}.nav a,.nav button{font-size:.9rem}}
 @media(max-width:359px){.name{font-size:.95rem}.nav{gap:9px}.nav a,.nav button{font-size:.8rem}}
 @media(max-width:340px){.seg b{white-space:normal}}
+.glance{border:1px solid var(--hair);border-top:6px solid var(--accent);border-radius:6px;padding:18px 22px 8px;margin:28px 0 32px}
+.glance h2,.toc h2{margin-top:0}
+.toc{margin:0 0 8px}
+.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:32px;counter-reset:toc}
+.toc li{margin:0 0 6px;break-inside:avoid;counter-increment:toc}
+.toc li+li{margin-top:0}
+.toc li::before{content:counter(toc);display:inline-block;min-width:1.7em;color:var(--muted);font-weight:700}
+.text .toc a{color:var(--ink);text-decoration:none}
+.text .toc a:hover,.text .toc a:focus-visible{color:var(--accent);text-decoration:underline}
+.text h2[id]{scroll-margin-top:24px}
+.text h2 .sn{display:inline-block;min-width:1.7em;color:var(--accent)}
+.text .was{color:var(--muted)}
+@media(max-width:480px){.toc ol{columns:1}}
