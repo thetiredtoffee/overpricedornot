@@ -153,6 +153,11 @@ th,td{padding:12px 14px 9px 0;border-bottom:1px solid var(--hair);vertical-align
 .foot nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .foot a,.foot button{font-weight:400}
 .foot .by b{color:var(--accent)}
+.foot .copy{display:flex;flex-wrap:wrap;padding:12px 0;font:400 1rem/1.5 Overpass,sans-serif}
+.foot .copy a{padding:0}
+.foot .me,.foot .mb{white-space:nowrap}
+.foot .sep{margin:0 .5em}
+@media(max-width:480px){.foot .sep{display:none}}
 a:focus-visible{border-radius:2px}
 
 /* Guide */
